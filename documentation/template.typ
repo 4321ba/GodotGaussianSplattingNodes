@@ -87,7 +87,8 @@
   set text(font: "New Computer Modern", size: 12pt, lang: "hu", region: "hu")//, top-edge: 0.8em, bottom-edge: -0.2em) // New Computer Modern
   set page(
     paper: "a4",
-    margin: (left: 3.5cm, rest: 2.5cm),
+//    margin: (left: 3.5cm, rest: 2.5cm),
+    margin: (inside: 3.5cm, rest: 2.5cm),
     numbering: "1",
   )
 
@@ -191,6 +192,10 @@
     //set page(numbering: none)
     outline()
   }
+  pagebreak()
+  set page(numbering: none)
+  pagebreak()
+  set page(numbering: "1")
   if showstatement {
     student_statement(student, formatted_date)
   }

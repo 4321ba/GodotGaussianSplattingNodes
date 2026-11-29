@@ -1,6 +1,11 @@
-#page(margin:0pt)[
+//#page(margin:0cm)[
+#page(margin:(inside:0.5cm, outside:-0.5cm,rest:0cm))[
 #image("Gaussian-splatting-integracioja-Godot-Feladatkiiras-1.pdf")
 ]
+
+#pagebreak()
+#pagebreak()
+
 #import "template.typ": template, abstract, appendix
 
 #show: template.with(
