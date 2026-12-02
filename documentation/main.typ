@@ -1375,6 +1375,8 @@ Ezzel szemben a Typst instant fordul, ugyanúgy rendelkezik egy egyszerű online
 
 TODO margó tükrözés rendesen, ha 2 oldalasat szeretnék, és a feladatkiíráshoz is a megfelelő margó! Illetve a legvégén: jól legyenek párosítva az oldalak, ha tényleg 2 oldalasat csinálok (tartalomjegyzék-tartalomjegyzék, absztrakt-abstract, stb.)
 
+UGYANÍGY AZ IRODALOMJEGYZÉK ELŐTT IS!!!
+
 TODO Daninak a sablonban levő módosításokat elküldeni, ha már kb fix
  
 TODO minden bibliography item fel lett használva valahol? footnote vs bibliography jól van kb elválasztva? (nincs többször ugyanaz a footnote, de a bibliography-k tényleg fontos h bibliography-k legyenek?)
