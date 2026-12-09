@@ -270,7 +270,7 @@
       stroke: 0.5pt,
       inset: (x: 6pt, y: 5pt),
 
-      table.header(
+      table.header(repeat: false,
         [*Felhasználási módok*],
         [*Generatív MI \ eszköz(ök) neve*],
         [*Érintett részek* \ (fejezet, oldalszám, hivatkozás)],

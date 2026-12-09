@@ -48,17 +48,17 @@
 
 == Számítógépes grafika
 
-A számítógépes grafika gyűjtőfogalom alá tartoznak különböző technológiák, amelyek a számítógép képernyőjén 2D, illetve 3D modelleket képesek megjeleníteni, alakzatokat, jeleneteket képesek kirajzolni. #footnote[https://en.wikipedia.org/wiki/Computer_graphics_(computer_science)] Ezek a játékipartól kezdve az orvosi képalkotásig sok helyen felhasználásra kerülnek. Erősen kapcsolódó területek még a gépi látás, amikor a számítógép a kész képet értelmezi, a 3D modellek manipulációja, illetve többek között a mesterséges intelligencia modellekre, képekre történő alkalmazása is.
+A számítógépes grafika gyűjtőfogalom alá tartoznak különböző technológiák, amelyek a számítógép képernyőjén 2D, illetve 3D modelleket képesek megjeleníteni, alakzatokat, jeleneteket képesek kirajzolni. #footnote[https://en.wikipedia.org/wiki/Computer_graphics_(computer_science)] Ezek a játékipartól kezdve az orvosi képalkotásig sok helyen felhasználásra kerülnek. Erősen kapcsolódó területek még a gépi látás, amikor a számítógép a kész képet értelmezi, a 3D modellek manipulációja, illetve többek között a mesterséges intelligencia 3D modellekre, képekre történő alkalmazása is.
 
 == Inverz renderelés
 
-Inverz renderelésnek azt a módszert nevezzük, amikor már kész képekből állítunk elő 3D modelleket. Tulajdonképpen megpróbáljuk rekonstruálni, milyen alakzat volt ott. @genai-inverzrendering-ea Ezek a kész képek lehetnek például egy adott objektumról készült fotók sok, különböző szögből, vagy egy beltér körbevideózva. Ez a rekonstrukció egy bonyolult folyamat, és sokféle módszer létezik rá. A különböző inverz renderelési módszerek napjaink egyik erősen kutatott témáját teszik ki. @kerbl-2023-3dgs
+Inverz renderelésnek azt a módszert nevezzük, amikor már kész képekből állítunk elő 3D modelleket. Tulajdonképpen megpróbáljuk rekonstruálni, milyen alakzat volt ott. @genai-inverzrendering-ea Ezek a kész képek lehetnek például egy adott objektumról készült fotók sok, különböző szögből, vagy egy beltér körbevideózva. Ez a rekonstrukció egy bonyolult folyamat, és sokféle módszer létezik rá. A különböző inverz renderelési módszerek napjaink egyik erősen kutatott témáját adják. @kerbl-2023-3dgs
 
 == Gaussian Splatting
 
 A Gaussian Splatting egy inverz renderelési módszer, aminél a jelenetet térbeli gaussi eloszlással leírt átlátszósággal rendelkező, színes 3D foltokkal próbáljuk a lehető legjobban leírni @kerbl-2023-3dgs. Képekből előállítani a 3D modellt elég erőforrásigényes, viszont a modellek megjelenítése megfelelő minőség esetén kifejezetten közeli tud lenni a valósághoz. Nagy előnye, hogy a megjelenítőt sima, standard grafikus csővezetékkel is lehetséges implementálni, és valós időben, 100-as nagyságrendű FPS-sel renderelhető.
 
-Az @gaussian_splatting_example_image. ábrán látható egy autó Gaussian Splatting alapon megjelenítve, a kép bal oldala jó minőségben, míg a kép jobb oldala olyan módon, hogy az egyedi, gaussi eloszlású 3D foltok külön-külön látsszanak. A kép a feladatkiírásból származik.
+Ezzel a módszerrel tehát viszonylag könnyen képesek vagyunk egy 3D modellt létrehozni egy valós objektumról, és azt hatékonyan megjeleníteni: az @gaussian_splatting_example_image. ábrán például egy autó látható Gaussian Splatting alapon megjelenítve, a kép bal oldala jó minőségben, míg a kép jobb oldala olyan módon, hogy az egyedi, gaussi eloszlású 3D foltok külön-külön látsszanak. A kép a feladatkiírásból származik.
 
 
 #figure(
@@ -69,7 +69,7 @@ Az @gaussian_splatting_example_image. ábrán látható egy autó Gaussian Splat
 
 == Godot
 
-A Godot Engine #footnote[https://godotengine.org/] egy szabad és nyílt forráskódú játékmotor, és az elmúlt években jelentős növekedésnek örvendett. #footnote[https://gameworldobserver.com/2026/07/29/unity-is-no-longer-the-leader-godot-has-become-the-most-popular-engine-at-gmtk-game-jam-2026] Megtalálhatóak benne a legfontosabb eszközök egy játék fejlesztéséhez, viszont a teljes motor a versenytársaihoz képest egy nagyon könnyű, lightweight megvalósítással rendelkezik: a motor egyetlen futtatható fájl elindításával használható, installációt nem igényel, és a teljes mérete 200 MB alatt van. Így indításkor és használat közben is, egyszerű feladatok esetén legalábbis, sokkal gyorsabb.
+A Godot Engine #footnote[https://godotengine.org/] egy szabad és nyílt forráskódú játékmotor, és az elmúlt években jelentős növekedésnek indult. #footnote[https://gameworldobserver.com/2026/07/29/unity-is-no-longer-the-leader-godot-has-become-the-most-popular-engine-at-gmtk-game-jam-2026] Megtalálhatóak benne a legfontosabb eszközök egy játék fejlesztéséhez, viszont a teljes motor a versenytársaihoz képest egy nagyon könnyű, lightweight megvalósítással rendelkezik: a motor egyetlen futtatható fájl elindításával használható, installációt nem igényel, és a teljes mérete 200 MB alatt van. Így indításkor és használat közben is, egyszerű feladatok esetén legalábbis, sokkal gyorsabb.
 
 A 4-es fő verzióban a következő generációs renderer Vulkan alapú, és ennek bővítésére, illetve a Vulkanhoz történő viszonylag alacsony szintű hozzáférésre is különféle lehetőségeket nyújt, még a beépített scriptnyelvből is.
 
@@ -131,7 +131,7 @@ Unreal esetén sem találtam hivatalos, Epic által ösztönzött megvalósítá
 
 A Gaussian Splatting integráció minden népszerű játékmotornál egy releváns feladat. Én a témaválasztásnál a Godot Engine mellett döntöttem, mivel ez a motor áll hozzám a legközelebb, a szabad és nyílt forráskódú megvalósításával, és a könnyűségével, célirányosságával.
 
-Mivel a motor és a Gaussian Splatting téma is népszerű, ezért több, hasonló témájú implementáció is található, és a projektem lefolyása során folyamatosan jelennek meg az újabb megvalósítások. Külön feladat az ezen projektek felfedezése, és releváns esetben a kapcsolatfelvétel, kollaboráció.
+Mivel a motor és a Gaussian Splatting téma is népszerű, ezért több, hasonló témájú implementáció is található, és a projektem lefolyása során folyamatosan jelennek meg az újabb megvalósítások. Külön feladat ezen projektek felfedezése, és releváns esetben a kapcsolatfelvétel, kollaboráció.
 
 === GodotGaussianSplatting 2Retr0-tól
 <OriginalGGSVFejezet>
@@ -156,7 +156,7 @@ Ez az implementáció @kinai-repo már a diplomaterv írása közben bukkant fel
 === godotGS klausi3D-től
 <godotgs-fejezet>
 
-Ez @klausi-godotgs egy szintén újonnan, 2026-ban feltűnt implementáció. Az architektúra viszont más, mint a fentebbieknél: ez a megvalósítás a teljes játékmotort forkolta, és kifejezetten nagy mennyiségű munka látható a repository-ban: több 100-as nagyságrendű issue, commit és deployment. Mindez annak ellenére, hogy egyetlen contributor látható, és egyetlen csillaggal rendelkezik a repository. A sok befektetett energia a használatkor is érződik, például az extenzív mennyiségű debug információn, illetve az elérhető opciók, változtatható paraméterek számán is.
+Ez @klausi-godotgs egy szintén újonnan, 2026-ban feltűnt implementáció. Az architektúra viszont más, mint a fentebbieknél: ez a megvalósítás a teljes játékmotort forkolta, és kifejezetten nagy mennyiségű munka látható a repository-ban: több 100-as nagyságrendű issue, commit és deployment. Mindez annak ellenére, hogy egyetlen contributor látható, és egyetlen csillaggal rendelkezik a repository. A sok befektetett energia a használatkor is érződik, például a nagy mennyiségű debug információn, illetve az elérhető opciók, változtatható paraméterek számán is.
 
 Ez a projekt kívülről meglehetősen AI-first projektnek tűnik, és az egyetlen ember által AI segítségével ennyi idő alatt elvégzett minőségi munka mennyisége elgondolkozásra és kíváncsiságra késztet a szakma jövőjével kapcsolatban.
 
@@ -186,7 +186,7 @@ A `.ply` formátumot #footnote[https://en.wikipedia.org/wiki/PLY_(file_format)] 
 
 Egyszerűsége és flexibilitása miatt az eredeti @kerbl-2023-3dgs cikk a `.ply` formátumot választotta, így továbbra is ez az egyik legelterjedtebben használt formátum. A kiindulásként választott, @OriginalGGSVFejezet. fejezetben taglalt program is ezt a formátumot támogatja.
 
-A nézetirány-függő színekhez gömbi harmonikus (spherical harmonics, SH) #footnote[https://en.wikipedia.org/wiki/Spherical_harmonics] értékeket tárolunk el minden egyes ponthoz. A csúcsonként eltárolt értékek így, az összes szokásos nézetirány-függő paraméter használata esetén a következők @file-formats-websource:
+A nézetirány-függő színekhez gömbi harmonikus (spherical harmonics, SH) #footnote[https://en.wikipedia.org/wiki/Spherical_harmonics] értékeket tárolunk el minden egyes ponthoz. A csúcsonként eltárolt értékek így az összes szokásos nézetirány-függő paraméter használata esetén a következők @file-formats-websource:
 - 3 float: pozíció
 - 3 float: felületi normál (nincs használva)
 - 3 float: szín DC komponens (RGB)
@@ -298,7 +298,7 @@ A feladat elvégzéséhez a Godot által nyújtott környezetet szükséges hasz
 
 === A GDScript nyelv
 
-A Godot játékmotor alapértelmezetten rendelkezik egy saját nyelvvel, ami a Pythonhoz hasonlít leginkább, némi apróbb módosításokkal. Könnyű megismerni, használni, viszont compute-intenzív feladatokra nem a leggyorsabb. Szerencsére a feladat során az ismétlődő, compute-intenzív részt úgyis GPU-oldali kód fogja végezni.
+A Godot játékmotor alapértelmezetten rendelkezik egy saját nyelvvel, ami a Pythonhoz hasonlít leginkább, apróbb módosításokkal. Könnyű megismerni, használni, viszont compute-intenzív feladatokra nem a leggyorsabb. Szerencsére a feladat során az ismétlődő, compute-intenzív részt úgyis GPU-oldali kód fogja végezni.
 
 Habár ez egy, a motoron belül futó scriptnyelv, a motor mégis sok funkciót elérhetővé tesz a nyelvből, így például egy vékony absztrakciós rétegen keresztül az alacsony szintű grafikus API-t is, ami általában Godot esetében Vulkant jelent. Ezt a RenderingDevice #footnote[https://docs.godotengine.org/en/stable/classes/class_renderingdevice.html#renderingdevice] nevű osztály segítségével teszi, és ezt tudjuk használni például a saját uniform bufferek, descriptor setek és pipeline-ok létrehozására, menedzselésére.
 
@@ -306,7 +306,7 @@ A nyelv szorosan integrálva van a játékmotorba, saját, jól használható sz
 
 === A GDShader nyelv
 
-Godot-ban vertex és fragment shadert leggyakrabban `.gdshader`-ként írnak#footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html], így ezt szükséges használnunk ahhoz, hogyha GPU-oldali kóddal szeretnénk testreszabni valaminek a megjelenését. A motor rendelkezik saját editorral is a nyelvhez. A nyelv leginkább a GLSL ES-hez hasonlít, egy pár különbséggel #footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/converting_glsl_to_godot_shaders.html#doc-converting-glsl-to-godot-shaders], mint például azzal, hogy egy fájlba kerül a vertex és a fragment shader.
+Godot-ban vertex és fragment shadert leggyakrabban `.gdshader`-ként írnak#footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html], így ezt szükséges használnunk ahhoz, ha GPU-oldali kóddal szeretnénk testreszabni valaminek a megjelenését. A motor rendelkezik saját editorral is a nyelvhez. A nyelv leginkább a GLSL ES-hez hasonlít, egy pár különbséggel #footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/converting_glsl_to_godot_shaders.html#doc-converting-glsl-to-godot-shaders], mint például azzal, hogy egy fájlba kerül a vertex és a fragment shader.
 
 === A GLSL nyelv
 
@@ -315,7 +315,7 @@ A `.glsl` nyelv eredetileg az OpenGL-hez készült, a GPU-n történő árnyalá
 == Godot bővítésének lehetőségei
 <godotbovithetoseg-fejezet>
 
-A motor hivatalosan nem támogatja a GS modellek megjelenítését, a pipeline-ja háromszöghálós modellek megjelenítésére lett kitalálva, és optimalizálva. Emiatt fontos kérdés, hogy milyen módon tudunk belenyúlni a pipeline-ba, hogy az általunk kiszámolt, gaussi pacás képet össze tudjuk kombinálni az engine által kiszámolt, háromszöghálós modellek nézetével. Ez nem egy egyértelmű feladat, és többféle módszer is rendelkezésünkre áll, előnyökkel és hátrányokkal.
+A motor hivatalosan nem támogatja a GS modellek megjelenítését, a pipeline-ja háromszöghálós modellek megjelenítésére lett kitalálva és optimalizálva. Emiatt fontos kérdés, hogy milyen módon tudunk belenyúlni a pipeline-ba, hogy az általunk kiszámolt, gaussi pacás képet össze tudjuk kombinálni az engine által kiszámolt, háromszöghálós modellek nézetével. Ez nem egy egyértelmű feladat, és többféle módszer is rendelkezésünkre áll, előnyökkel és hátrányokkal.
 
 === Megjelenítés teljes képernyős quadként
 <fsquad-fejezet>
@@ -341,9 +341,9 @@ Mint minden programmal szemben, ezzel szemben is támaszthatók követelmények.
 
 === Funkcionális
 
-Legfontosabb követelményként a megoldásnak végre kell tudnia hajtani a feladatkiírásban szereplő feladatokat, illetve ki kell tudnia elégíteni a feladatkiírásban explicit nem szereplő, de a belőle következő igényeket.
+Legfontosabb követelményként a megoldásnak végre kell tudnia hajtani a feladatkiírásban szereplő feladatokat, illetve ki kell tudnia elégíteni a feladatkiírásban explicit nem szereplő, de belőle következő igényeket.
 
-Ennek alapján a játékmotornak funkcionálnia kell a bővítés után is, látható kell legyen a (potenciálisan több) GS modell a háromszöghálós modellek mellett mélységhelyesen, ezek szükség esetén mind legyenek képesek külön mozogni, akár programozhatóan reagálni a környezetükre, részt venni a fizikában, illetve bizonyos esetben a környező fény, fények által megvilágítódni.
+Ennek alapján a játékmotornak funkcionálnia kell a bővítés után is, látható kell, hogy legyen a (potenciálisan több) GS modell a háromszöghálós modellek mellett mélységhelyesen, ezek szükség esetén mind legyenek képesek külön mozogni, akár programozhatóan reagálni a környezetükre, részt venni a fizikában, illetve bizonyos esetben a környező fény, fények által megvilágítódni.
 
 A program legyen képes különböző formátumú GS modelleket beolvasni, legalább a `.ply` és a `.gltf` / `.glb` fájlokat, mivel az előbbi a legelterjedtebb, az utóbbi pedig egy nagy szabványosító szervezet által jött létre, és a feladatkiírás explicit kéri.
 
@@ -354,9 +354,9 @@ A nem funkcionális követelmények közé sorolhatók, mint általában #footno
 == Architektúra
 <architektura-fejezet>
 
-A @godotbovithetoseg-fejezet. fejezetben bemutatott bővítési lehetőségtől függően többféle változata is lehetséges az architektúrának, és ezek közül mindkettőnek vannak előnyei és hátrányai, így mindkettővel dolgozom. Ez, és más körülmények miatt sajnos a kódbázis és az addon különböző verziói más-más állapotban vannak. Ez azért szükséges, mivel például különböző változatait az újravilágításnak más-más verzióban, architektúrával lehet implementálni, így párhuzamosan több változat is szerepel. Ezután az egyéb feature-öket más-más kódbázisban implementálom, és a fontosabbakat portolom a másik kódbázisba is. Ez, attól eltekintve, hogy kényelmetlen, hasznos fejlődési lehetőség számomra. Ezeket az elvégzett tevékenységeket az @onallo-munka-bemutatasa. nagyfejezetben részletesen taglalom.
+A @godotbovithetoseg-fejezet. fejezetben bemutatott bővítési lehetőségtől függően többféle változata is lehetséges az architektúrának, és ezek közül mindkettőnek vannak előnyei és hátrányai, így mindkettővel dolgozom. Ez, és más körülmények miatt sajnos az addon különböző verziói más-más állapotban vannak. Ez azért szükséges, mivel például különböző változatait az újravilágításnak más-más verzióban, architektúrával lehet implementálni, így párhuzamosan több változat is szerepel. Ezután az egyéb feature-öket más-más kódbázisban implementálom, és a fontosabbakat portolom a másik kódbázisba is. Ez, attól eltekintve, hogy kényelmetlen, hasznos fejlődési lehetőség számomra. Ezeket az elvégzett tevékenységeket az @onallo-munka-bemutatasa. nagyfejezetben részletesen taglalom.
 
-A kép motorba való beillesztésén kívül az architektúra megegyezik, és a következőből áll. Van egy-egy GLSL shader a rendezésre, ez a @vulkan-radix-sort-gh\-ban megjelölt könyvtár módosított változata, mivel a @OriginalGGSVFejezet. fejezetben leírt program is azt használta. Ezután a splatokat további GLSL shaderekkel vetítjük, és rendereljük. Az árnyalók menedzselését egy GDScript oldali szkript végzi, hozza létre a pipeline\u{2011}t, állítja be a uniformokat, és az egyéb buffereket. Ennek segítésére létezik egy kontextus objektum, ami elabsztrahál bizonyos alacsonyabb szintű műveleteket, hogy a kód olvashatóbb legyen. Ez is GDScriptben íródott. Ez az architektúra túlnyomórészt a @OriginalGGSVFejezet. fejezetben leírt programból származik, az én feladatom ennek a bővítése, karbantartása a feladatkiírásban leírt feladatok elvégzése során.
+A kép motorba való beillesztésén kívül az architektúra megegyezik, és a következőkből áll. Van egy-egy GLSL shader a rendezésre, ez a @vulkan-radix-sort-gh\-ban megjelölt könyvtár módosított változata, mivel a @OriginalGGSVFejezet. fejezetben leírt program is azt használta. Ezután a splateket további GLSL shaderekkel vetítjük, és rendereljük. Az árnyalók menedzselését egy GDScript oldali szkript végzi, hozza létre a pipeline\u{2011}t, állítja be a uniformokat, és az egyéb buffereket. Ennek segítésére létezik egy kontextus objektum, ami elabsztrahál bizonyos alacsonyabb szintű műveleteket, hogy a kód olvashatóbb legyen. Ez is GDScriptben íródott. Ez az architektúra túlnyomórészt a @OriginalGGSVFejezet. fejezetben leírt programból származik, az én feladatom ennek a bővítése, karbantartása a feladatkiírásban leírt feladatok elvégzése során.
 
 Az egyéb bővítések, mint például a fájl importálásáért, az erőforrás (resource) definíciójáért, illetve a jelenetbe helyezhető node-leszármazottért felelős kódrészletek is mind GDScript-oldaliak. Ezeknek a felelőssége többé-kevésbé jól elhatárolt, és külön-külön fájlokban kapnak helyet. A fájlformátum beolvasása és az erőforrás definíciója és értelmezése már egy kevésbé elhatárolt terület például, ezek a felelősségi körök és célok az egyszerűség függvényében az implementáció közben könnyen meghatározhatóak, illetve módosíthatóak. A tényleges beolvasást, értelmezést végző kódrészlet az egyik objektumból a másikba könnyen átemelhető úgy, hogy a funkcionalitás ne változzon. Ez igaz az egyéb, nehezen meghatározható felelősségi körökre is.
 
@@ -383,7 +383,7 @@ A @valasztott-modszer-fejezet. fejezetben leírtaknak megfelelően a kiindulási
 
 Erre azért van szükség, mert szeretnénk több különböző fájlból egyszerre pontfelhőket megjeleníteni: például a @vitavehicle-peldafelhasznalas-fejezet. fejezetben bemutatott példafelhasználás esetén az autó teste és a 4 kereke rögtön 5 külön pontfelhő, más-más transzformációval.
 
-Mivel a pontfelhők mind lényegében pontok halmaza, így ennek a megoldására azt találtam ki, hogy a CPU-n összeuniózom ezeket a pontfelhőket a GPU-ra történő feltöltés előtt, így az eddig is használt pipeline-nal lehetséges lesz több, különböző fájlból származó GS pontfelhő megjelenítése.
+Mivel a pontfelhők mind lényegében pontok halmazai, így ennek a megoldására azt találtam ki, hogy a CPU-n uniózom ezeket a pontfelhőket a GPU-ra történő feltöltés előtt, így az eddig is használt pipeline-nal lehetséges lesz több, különböző fájlból származó GS pontfelhő megjelenítése.
 
 #figure(
   image("pictures/multiple_objects.png")
@@ -445,9 +445,9 @@ func get_transforms() -> PackedByteArray:
 ```, caption: [Transzformációs mátrixok továbbítása a GPU-ra GDScript-ből]
 ) <objecttransform_kod>
 
-Az @objecttransform_kod. kódrészleten látható a uniform buffer létrehozása, feltöltése, illetve a feltöltéshez használt szerializáció is, ami a GDScript oldali mátrix objektum reprezentációját átkonvertálja olyan formátummá, amit a GLSL oldalon a GPU értelmezni fog tudni. A negatív előjelek a koordinátarendszer transzformációjához szükségesek, nélkülük a bonsai fa láthatóan nem ugyanott van, mint a kapszulákból álló "repülő-alak".
+Az @objecttransform_kod. kódrészleten látható a uniform buffer létrehozása, feltöltése, illetve a feltöltéshez használt szerializáció is, ami a GDScript oldali mátrix objektum reprezentációját átkonvertálja olyan formátummá, amit a GLSL oldalon a GPU értelmezni fog tudni. A negatív előjelek a koordinátarendszer transzformációjához szükségesek, a Z tengely körüli 180°-os forgatással tudjuk transzformálni a Godot koordinátarendszeréből a transzformációs mátrixot a megjelenítő belső reprezentációjába. A forgatás nélkül a bonsai fa láthatóan nem ugyanott van, mint a kapszulákból álló "repülő-alak".
 
-Miután a GPU-n az @egyszerre-tobb-pontfelho-fejezet. fejezetben említett ID továbbítása által már lehet tudni, hogy melyik splat melyik objektumhoz tartozik, így lehetséges objektumonként más transzformációt alkalmazni a splatokra. Így az @objecttransform_kod. kódban továbbított transzformációk alkalmazása érdekében például a következő, a @objecttransform_shaderkod. kódrészleten látható GLSL kód használható:
+Miután a GPU-n az @egyszerre-tobb-pontfelho-fejezet. fejezetben említett ID továbbítása által már lehet tudni, hogy melyik splat melyik objektumhoz tartozik, így lehetséges objektumonként más transzformációt alkalmazni a splatekre. Így az @objecttransform_kod. kódban továbbított transzformációk alkalmazása érdekében például a következő, a @objecttransform_shaderkod. kódrészleten látható GLSL kód használható:
 
 #figure(```glsl
 // same as in gaussian_splatting_rasterizer.gd
@@ -477,7 +477,7 @@ mat3 curr_transform = mat3(transforms[int(splat.id + 0.5)]);
 ```, caption: [Transzformációs mátrixok alkalmazása a GPU-n]
 ) <objecttransform_shaderkod>
 
-Itt szintén definiálva van az érkező transzformációs mátrixok uniformja, a `Splat` struktúrában minden instance esetén megtalálható az ID, hogy hányadik számú transzformációs mátrixot kell rá alkalmazni (egyszerűen integrálható egész ábrázolás híján `float`-ként átadva, majd kerekítve), és látható a uniform buffer megindexelése is, a megfelelő mátrix megtalálása és alkalmazása érdekében.
+Itt szintén definiálva van az érkező transzformációs mátrixok uniformja, a `Splat` struktúrában minden instance esetén megtalálható az ID, hogy hányadik számú transzformációs mátrixot kell rá alkalmazni (egyszerűen integrálható egész ábrázolás híján `float`-ként átadva, majd kerekítve), és látható a uniform buffer indexelése is, a megfelelő mátrix megtalálása és alkalmazása érdekében.
 
 === Kiterjedés irányainak transzformációja
 <kiterjedes-iranyai-trafo-fejezet>
@@ -491,7 +491,7 @@ A transzformáció elvégezhető balról a transzformációs mátrix eltolás n�
   , caption: [A kovarianciamátrix transzformációjának hiánya látható különbséget okoz]
 ) <covariance_matrix_transformation_difference>
 
-Amennyiben a pacákat nem forgatjuk helyesen, akkor a @covariance_matrix_transformation_difference. ábrán bal oldalon látható eredményhez jutunk, miközben a modellt forgatjuk, vagy forgatást alkalmazunk rá. A jobb oldali teddy lenne a helyes kép, hogyha a kovarianciamátrix helyesen van transzformálva.
+Amennyiben a pacákat nem forgatjuk helyesen, akkor a @covariance_matrix_transformation_difference. ábrán bal oldalon látható eredményhez jutunk, miközben a modellt forgatjuk, vagy forgatást alkalmazunk rá. A jobb oldali teddy a helyes kép, ha a kovarianciamátrix helyesen van transzformálva.
 
 === Gömbi harmonikusok transzformációjának megjavítása
 <gombi-harmonikus-trafo-fejezet>
@@ -515,18 +515,18 @@ vec3 local_view_dir = normalize(inverse(object_linear) * world_view_dir);
 ```, caption: [Nézeti irány helyes transzformációja GLSL-ben]
 ) <shtransform_shaderkod>
 
-Ennek a problémának a felfedezését több tényező is hátráltatja: egyrészt nem minden modell rendelkezik gömbi harmonikusokkal, és még kevesebb rendelkezik ténylegesen látható különbséggel. A sokáig használt bonsai fa tesztmodellem valamelyik transzformációs lépésnél elvesztette a gömbi harmonikusait, így hiába eredetileg rendelkezett volna a fentebb látható megcsillanással, azon a modellen nem is láthattam a különbséget. Ezen kívül a félig átlátszó splatok különböző irányokból nézve önmaguktól, gömbi harmonikusok nélkül is egészen jól tudnak nézetirány-függő színeket produkálni, így azt hiheti az ember, hogy működnek a nézetirány-függő színek, holott csak olyan a pacák elrendezése, hogy más irányból nézve más-más színt adnak vissza.
+Ennek a problémának a felfedezését több tényező is hátráltatja: egyrészt nem minden modell rendelkezik gömbi harmonikusokkal, és még kevesebb rendelkezik ténylegesen látható különbséggel. A sokáig használt bonsai fa tesztmodellem valamelyik transzformációs lépésnél elvesztette a gömbi harmonikusait, így hiába rendelkezett volna eredetileg a fentebb látható megcsillanással, azon a modellen nem is láthattam a különbséget. Ezen kívül a félig átlátszó splatek különböző irányokból nézve önmaguktól, gömbi harmonikusok nélkül is egészen jól tudnak nézetirány-függő színeket produkálni, így azt hiheti az ember, hogy működnek a nézetirány-függő színek, holott csak olyan a pacák elrendezése, hogy más irányból nézve más-más színt adnak vissza.
 
-Az @gltf-beolvasas-fejezet. fejezetben leírt GLTF beolvasásnál, amikor a gömbi harmonikusokat is mindenképpen ellenőrizni szerettem volna, jöttem rá, hogy tulajdonképpen ez nem működik normálisan, sőt, a példamodellemnek egyáltalán nincsenek is gömbi harmonikusai. Így újra beszereztem a modellt, ráfókuszáltam a @sh_transformation_difference. ábrán látható fatörzs megcsillanására, amit a @supersplat-fejezet. fejezetben leírt SuperSplat által adott képpel is összehasonlítottam. Ez alapján már helyesen tudtam a problémákat diagnosztizálni, és validálni a működést.
+Az @gltf-beolvasas-fejezet. fejezetben leírt GLTF beolvasásnál, amikor a gömbi harmonikusokat is mindenképpen ellenőrizni szerettem volna, jöttem rá, hogy tulajdonképpen nemhogy a beolvasás nem működik, hanem a példamodellemnek egyáltalán nincsenek is gömbi harmonikusai. Így újra beszereztem a modellt, ráfókuszáltam a @sh_transformation_difference. ábrán látható fatörzs megcsillanására, amit a @supersplat-fejezet. fejezetben leírt SuperSplat által adott képpel is összehasonlítottam. Ez alapján már helyesen tudtam a problémákat diagnosztizálni, és validálni a működést.
 
 == Automata objektum-megtalálás
 <automata-objektum-megtalalas-fejezet>
 
 A helyes transzformáció alkalmazása után a következő feladat a Godot Scene Tree-jébe (jelenetfa) történő integráció. A Godot-ban alapból az egész jelenetet egy hierarchikus elrendezéssel lehet létrehozni, hasonlóan a Unity-hoz és az Unreal Engine-hez, csak flexibilisebben. Bármely node-nak lehet gyereke bármely node, és például egy `MeshInstance3D` képes a betöltött háromszöghálós modellt a saját transzformjával (pozíció, elforgatás, skála #footnote[https://docs.godotengine.org/en/stable/classes/class_node3d.html#class-node3d-property-transform]) megjeleníteni, ami természetesen magába foglalja a jelenetfában fölötte levő node-ok transzformációját is.
 
-Ezen kívül az összes, SceneTree-be helyezhető node-típus a `Node` objektum leszármazottja, így a nagyon objektumorientált szemlélethez híven az öröklés szerint is van egy hierarchikus struktúra, ez alkalommal az osztályok között, és nem az instance-ek között. Például a `Node` leszármazottja a `Node3D`, ami többek között tartalmazza a `transform` nevű, `Transform3D` típusú field-et, és mivel az összes, 3D-ben értelmezhető objektum a `Node3D` leszármazottja, így mindnek van transzformja is.
+Ezen kívül az összes, SceneTree-be helyezhető node-típus a `Node` objektum leszármazottja, így az objektumorientált szemlélethez híven az öröklés szerint is van egy hierarchikus struktúra, ez alkalommal az osztályok között, és nem az instance-ek között. Például a `Node` leszármazottja a `Node3D`, ami többek között tartalmazza a `transform` nevű, `Transform3D` típusú field-et, és mivel az összes, 3D-ben értelmezhető objektum a `Node3D` leszármazottja, így mindnek van transzformja is.
 
-Mi legegyszerűbben, és legintuitívabban a `MeshInstance3D` mintájára tudunk létrehozni egy `SplatCloud3D` nevű osztályt, ami közvetlen a Node3D-ből örököl (több adattagra, funkcionalitásra nincs szükségünk), és van egy adattagja, ahová be lehet tenni a betöltendő pontfelhőt. Erre viszonylag jól integrált megoldás is létezik a Godot-ban, amivel a GDScript-ben létrehozott osztály a saját scripttel megjelenik a böngészhető node-ok hierarchikus listájában is az editorban.
+Mi legegyszerűbben és legintuitívabban a `MeshInstance3D` mintájára tudunk létrehozni egy `SplatCloud3D` nevű osztályt, ami közvetlen a Node3D-ből örököl (több adattagra, funkcionalitásra nincs szükségünk), és van egy adattagja, ahová be lehet tenni a betöltendő pontfelhőt. Erre viszonylag jól integrált megoldás is létezik a Godot-ban, amivel a GDScript-ben létrehozott osztály a saját scripttel megjelenik a böngészhető node-ok hierarchikus listájában is az editorban.
 
 #figure(
   image("pictures/automatic_node_discovery.png", width: 50%)
@@ -592,7 +592,7 @@ Ennek a feladatnak a programkódban történő megvalósítása már komplexebb 
 	data.pos_z = (ndc_pos.z + 1.0) * 0.5;
 ```
 
-Ezután a renderelést végző shader kódon kellett átvezetni az értéket, miközben azt is meghatározzuk, hogy milyen módon legyen több paca mélységértéke összekombinálva. Első ötletként a kamerához legközelebbi megtartása merülne fel, de ez GS modellek esetén nem fog jó eredményre vezetni, mivel sokszor tartalmaznak nagyon nagy, nagyon átlátszó pacákat, amik potenciálisan sokkal közelebb vannak a kamerához, mint a ténylegesen fontos, látható splatok. Emiatt egy olyan számításra esett a választásom, ami a már meglevő színszámításhoz hasonlóan egy, az átlátszósággal súlyozott átlagát számítja ki az adott pixelen látható splatok mélységértékeinek. Ehhez két változót akkumulálunk: a súlyozott átlagot, illetve a súlyok összegét. Ez azért szükséges, hogy a végeredményként a kettő hányadosa normalizálja a mélység értékét a megfelelő range-be.
+Ezután a renderelést végző shader kódon kell átvezetni az értéket, miközben azt is meghatározzuk, hogy milyen módon legyen több paca mélységértéke összekombinálva. Első ötletként a kamerához legközelebbi megtartása merülne fel, de ez GS modellek esetén nem fog jó eredményre vezetni, mivel sokszor tartalmaznak nagyon nagy, nagyon átlátszó pacákat, amik potenciálisan sokkal közelebb vannak a kamerához, mint a ténylegesen fontos, látható splatek. Emiatt egy olyan számításra esett a választásom, ami a már meglevő színszámításhoz hasonlóan egy, az átlátszósággal súlyozott átlagát számítja ki az adott pixelen látható splatek mélységértékeinek. Ehhez két változót akkumulálunk: a súlyozott átlagot, illetve a súlyok összegét. Ez azért szükséges, hogy a végeredményként a kettő hányadosa normalizálja a mélység értékét a megfelelő range-be.
 
 Ez a módszer is szükségszerűen pontatlan eredményt fog adni több esetben, ugyanis vagy az összes paca megfelelően súlyozott átlagolt színét jelenítjük meg, vagy a háromszöghálós modell színét, attól függően, hogy a mélységértéke melyiknek van közelebb. Emiatt lényegében bármilyen olyan elrendezés pontatlanul fog megjelenni, ahol az adott pixelen a pacák között háromszöghálós modell van. Ez a gyakorlatban nem okoz túlságosan zavaró mellékhatásokat.
 
@@ -654,7 +654,7 @@ Az eddigi, kiindulási projekt egy sima Godot projekt volt, egy fő jelenettel, 
 
 A Godot lehetőséget biztosít pluginok készítésére, amiket könnyen, az `addons` mappába helyezéssel be lehet illeszteni bármilyen projektbe, majd az editorban pár kattintással aktiválni-deaktiválni lehet. Ezt nem túl nehéz létrehozni, egy config fájl, meg egy `EditorPlugin`-leszármazott script szükséges hozzá #footnote[https://docs.godotengine.org/en/stable/tutorials/plugins/editor/making_plugins.html].
 
-A mi célunkhoz továbbá át kell másolni a szükséges fájlokat az addon mappájába, a nem szükségeseket pedig kiszűrni. Külön meg kell említeni a fő jelenetet, mivel azt nem lehet 1:1-ben betenni úgy, hogy minden egyéb jelenet esetén megjelenjen. A @automatic_node_discovery. ábrán látható a jelenet egy verziója. Itt található például a `RenderedImage` nevű node, ami egy `QuadMesh`-t tartalmazó és megjelenítő `MeshInstance3D` . Ez a node lényegében az egyetlen fontos a megjelenítéshez a jelenetből, minden más létrehozását a plugin felhasználójára és a tényleges aktuális jelenetre bízhatjuk.
+A mi célunkhoz továbbá át kell másolni a szükséges fájlokat az addon mappájába, a nem szükségeseket pedig kiszűrni. Külön meg kell említeni a fő jelenetet, mivel azt nem lehet 1:1-ben betenni úgy, hogy minden egyéb jelenet esetén megjelenjen. A @automatic_node_discovery. ábrán látható a jelenet egy verziója. Itt található például a `RenderedImage` nevű node, ami egy `QuadMesh`-t tartalmazó és megjelenítő `MeshInstance3D` . Lényegében ez az egyetlen fontos node a megjelenítéshez a jelenetből, minden más node és script létrehozását a plugin felhasználójára és a tényleges aktuális jelenetre bízhatjuk.
 
 A Godot támogat egy autoload nevű funkciót #footnote[https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html], ami pont ilyen esetekre jó. A projektbeállításokban (vagy akár a plugin inicializáló scriptjében) be lehet állítani egy vagy több scriptet, vagy akár teljes jelenetet, ami az éppen aktuális jelenet gyökér node-jának testvéreként, a `root` nevű, `Window` típusú igazi gyökér gyerekeként példányosodik. Ez egyébként megmarad jelenetváltások között is. Az így kialakuló hierarchia látható például a @lathatosag_lathato\-@lathatosag_nemlathato. ábrákon. Az editorban látható Remote illetve Local kapcsolóval lehetséges váltani a futó alkalmazás jelenetfája, és az editorban levő, mentett jelenetfa között.
 
@@ -665,13 +665,13 @@ Az utóbbi azért lehetséges, mert a Godot saját magát használja megjelenít
 == Pull vagy Push modell
 <pull-vagy-push-fejezet>
 
-Az @automata-objektum-megtalalas-fejezet. fejezetben bemutatott objektumösszegyűjtés egy jó kiindulópont volt, de több szempontból nem optimális. Egyrészt nem szép a kód, ami összegyűjti a függvénynév alapján a node-okat, másrészt felelősség szerint nem a legjobb konstrukció, ha mindent a gyökér node végez, harmadrészt nehéz a dinamikus láthatóságot implementálni.
+Az @automata-objektum-megtalalas-fejezet. fejezetben bemutatott objektumösszegyűjtés egy jó kiindulópont volt, de több szempontból nem optimális. Egyrészt nem szép a kód, ami összegyűjti a függvénynév alapján a node-okat, másrészt felelősség tekintetében nem a legjobb konstrukció, ha mindent a gyökér node végez, harmadrészt nehéz a dinamikus láthatóságot implementálni.
 
 Ezen indokok miatt a `RenderedImage` által végzett pull helyett áttértem a GS pozíciójáért felelős node push megoldására. Ezzel a módszerrel a `SplatMesh` (később `SplatCloud3D`) maga regisztrálhat a kirajzolásra, és jelentkezhet le róla.
 
 === Dinamikus láthatóság
 
-Ez a változtatás azt is könnyűvé tette, hogy amennyiben a node láthatósága változik, akkor leregisztráljon a megjelenésről, vagy visszaregisztráljon rá, és ezzel eltűnjön ténylegesen a jelenetből, vagy megjelenjen benne. Ez része annak a törekvésnek, hogy a pontfelhős modellek az editorba, illetve a játékba is jobban legyenek integrálva, azaz az editorba épített feature-ök (mint például a láthatóság) úgy működjenek rajtuk, mint ahogy a felhasználók várják, és az a motor többi részétől megszokott. A plüssmaci a @lathatosag_lathato. ábrához képest a @lathatosag_nemlathato. ábrán láthatóan nem látható.
+Ez a változtatás azt is könnyűvé tette, hogy amennyiben a node láthatósága változik, akkor leregisztráljon a megjelenésről, vagy visszaregisztráljon rá, és ezzel eltűnjön ténylegesen a jelenetből, vagy megjelenjen benne. Ez része annak a törekvésnek, hogy a pontfelhős modellek az editorba, illetve a játékba is jobban legyenek integrálva, azaz az editorba épített feature-ök (mint például a láthatóság) úgy működjenek rajtuk, ahogy a felhasználók várják, és az a motor többi részétől megszokott. A plüssmaci a @lathatosag_lathato. ábrához képest a @lathatosag_nemlathato. ábrán láthatóan nem látható.
 
 #figure(
   image("pictures/lathatosag_lathato.png")
@@ -686,20 +686,20 @@ Ez a változtatás azt is könnyűvé tette, hogy amennyiben a node láthatósá
 
 Ennek a módosításnak a segítségével már nem szükséges minden modellcserénél, vagy új modell hozzáadásakor lefuttatni a pull scriptet, ami a gyakorlatban azt jelenti, hogy nem kell bezárni, és újranyitni az egész jelenetet, hanem az editorban is egy modellcserénél, node törlésnél, vagy hozzáadásnál automatikusan elvégzi a rendszer a frissítést. Ez nagyon sokat lendített az editor használhatóságán.
 
-Hozzá kell azért tenni, hogy ez a megoldás még nem volt a legcélravezetőbb: minden láthatóságváltoztatáskor, illetve modell hozzáadáskor, cserekor és törléskor a teljes, éppen aktuálisan látható splates adatot feltöltöttük a GPU-ra. Ez azért volt, mert miután a `RenderedImage` singleton megkapta a változtatási kérelmet, nem tudott mást csinálni, minthogy egy teljesen új rasterizer példányt hoz létre, a megfelelő modellekkel. Ehhez képest egy másik, precízebb módszer az @igazi_dinamikus_lathatosag-fejezet. fejezetben kerül bemutatásra.
+Hozzá kell azért tenni, hogy ez a megoldás még nem volt a legcélravezetőbb: minden láthatóságváltoztatáskor, illetve modell hozzáadáskor, cserekor és törléskor a teljes, éppen aktuálisan látható splates adatot feltöltöttük a GPU-ra. Ez azért volt, mert miután a `RenderedImage` singleton megkapta a változtatási kérelmet, nem tudott mást csinálni, minthogy egy teljesen új rasterizer példányt hozott létre, a megfelelő modellekkel. Ehhez képest egy másik, precízebb módszer az @igazi_dinamikus_lathatosag-fejezet. fejezetben kerül bemutatásra.
 
 === Kifinomultabb dinamikus láthatóság
 <igazi_dinamikus_lathatosag-fejezet>
 
 A dinamikus láthatóságváltoztatásra egy kifinomultabb megoldást ad például, ha a transzformációs mátrixhoz hasonlóan továbbítunk egy bool értéket a GPU-ra, és az határozza meg, hogy az adott modellhez tartozó pacák kirajzolásra kerülnek-e ténylegesen, vagy sem. Így az adat végig ott marad a GPU-n, akkor is, amikor a modell nem látható, de a kirajzolás korai fázisában explicit eldobja az adatot a grafikus processzor. Így egy potenciális láthatóvá tétel esetén a mozgatáshoz hasonlóan instant ki tudjuk rajzolni a modellt a megfelelő helyre, nincs szükség nagy adat mozgatására.
 
-Ezt a módszert az @ikon-dinlat-instancing-pr-fejezet. fejezetben bemutatott pull request, illetve előtte az ott bemutatott másik kódbázis letesztelésének keretében implementáltam. A változtatás nem volt nehéz, de több fájlon át kellett propagálni a láthatóság értékét, ami végül a GPU-ra feltöltés során a transzformációs mátrix egyik nem használt értékének a helyén lett továbbítva. Ez az érték alapján a shader el tudja dobni a splatot, ha szükséges, és akkor a modell nem fog látszani. Az ezt megvalósító GLSL kód a @realvisibility_glsl. blokkban látható.
+Ezt a módszert az @ikon-dinlat-instancing-pr-fejezet. fejezetben bemutatott pull request, illetve előtte az ott bemutatott másik kódbázis letesztelésének keretében implementáltam. A változtatás nem volt nehéz, de több fájlon át kellett propagálni a láthatóság értékét, ami végül a GPU-ra feltöltés során a transzformációs mátrix egyik nem használt értékének a helyén lett továbbítva. Ez az érték alapján a shader el tudja dobni a splatet, ha szükséges, és akkor a modell nem fog látszani. Az ezt megvalósító GLSL kód a @realvisibility_glsl. blokkban látható.
 
 #figure(```glsl
 float is_visible = model_matrix[0][3];
 if (is_visible < 0.5) return;
 model_matrix[0][3] = 0.0;
-```, caption: [A projekciós shader eldobja a nem látható splatokat]
+```, caption: [A projekciós shader eldobja a nem látható splateket]
 ) <realvisibility_glsl>
 
 == Elsőosztályú polgárok
@@ -745,9 +745,9 @@ Az ikon egy problémás helyét viszont szükséges megemlíteni: a FileSystem d
 
 Az eddigi kódban a `PlyFile` nevű osztály volt felelős mind a fájlformátum betöltéséért, mind a betöltött adat tárolásáért. Ezt több praktikus szempontból célszerű megváltoztatni.
 
-Egyrészt, hogyha később többféle fájlformátumot szeretnénk implementálni, akkor a formátumbetöltésre külön logika kell, viszont lehetőség szerint a tárolt adatot, belső reprezentációt már jó, ha ugyanaz az osztály kezeli minden formátum esetén. Ezt a Godot többi része is így kezeli, és a fájl importálás technikáját elérhetővé is teszi a felhasználók számára, így a pluginnal könnyen tudunk új importereket regisztrálni.
+Egyrészt, ha később többféle fájlformátumot szeretnénk implementálni, akkor a formátumbetöltésre külön logika kell, viszont lehetőség szerint a tárolt adatot, belső reprezentációt már jó, ha ugyanaz az osztály kezeli minden formátum esetén. Ezt a Godot többi része is így kezeli, és a fájl importálás technikáját elérhetővé is teszi a felhasználók számára, így a pluginnal könnyen tudunk új importereket regisztrálni.
 
-Másrészt pedig, hogyha eddig exportált buildben szerettünk volna pontfelhős modelleket megjeleníteni, akkor minden projektben explicit meg kellett volna mondani az editornak, hogy a `.ply` fájlokat tegye bele az exportált buildbe, és így is minden alkalommal be kell parszolni a fájlt a megnyitáskor. Hogyha egy `Resource`-leszármazottba az engine importálóját használva betöltjük a pontfelhős modellt még az editor használata közben, akkor a már betöltött formátum automatikusan mentésre kerül például exportáláskor. És egyéb, kényelmi feature-öket is lehetővé tesz, mint a beépített import fül használata, illetve egérrel behúzás (drag-and-drop) a fájlrendszer fülről az inspectorba.
+Másrészt pedig, ha eddig exportált buildben szerettünk volna pontfelhős modelleket megjeleníteni, akkor minden projektben explicit meg kellett volna mondani az editornak, hogy a `.ply` fájlokat tegye bele az exportált buildbe, és így is minden alkalommal be kell parszolni a fájlt a megnyitáskor. Hogyha egy `Resource`-leszármazottba az engine importálóját használva betöltjük a pontfelhős modellt még az editor használata közben, akkor a már betöltött formátum automatikusan mentésre kerül például exportáláskor. És egyéb, kényelmi feature-öket is lehetővé tesz, mint a beépített import fül használata, illetve egérrel behúzás (drag-and-drop) a fájlrendszer fülről az inspectorba.
 
 A felelősség szétszedése nem volt túl bonyolult, az explicit fájl parszolásért felelős rész átkerült az új PLY importerbe, míg a többi rész: az adattagok, az @egyszerre-tobb-pontfelho-fejezet. fejezetben említett merge-elés, illetve a GPU-kompatibilis reprezentáció készítése maradtak az eredeti fájlban, ami így az @tablazat_teszt. táblázatban is említett `SplatCloudData` névre lett átkeresztelve.
 
@@ -783,7 +783,7 @@ A különböző számítógépeken való tesztelések során figyelmes lettem eg
 
 A @compositoreffect-fejezet. fejezetben bemutatott másik fajta módszer a végleges kép megjelenítésére szintén egy járható út, és az @kollab-onallomunka-fejezet. fejezetbeli kollaboráció során nekem is volt szerencsém ezzel a megoldással dolgozni. Az architektúra annyiban különbözik, hogy nincs szükség az autoload singleton-ra, hanem helyette a jelenetbe bele kell tenni egy `WorldEnvironment` node-ot, amiben létre kell hozni egy `Compositor`-t, és ahhoz kell hozzáadni `CompositorEffect`-ként a saját scriptünket.
 
-Ez a plugin felhasználójának szemszögéből minimálisan több setupot igényel, cserébe viszont az architektúra jobb: nem GDScript-ből kell manuálisan hívni az újrarenderelést minden alkalommal, nem kell nekünk kezelnünk a textúrát, és esetleges ablakátméretezés esetén megoldani, hogy a megfelelő méretű legyen, illetve jóval natívabban tudjuk a képek összekombinálását is végezni.
+Ez a plugin felhasználójának szemszögéből minimálisan több setupot igényel, cserébe viszont az architektúra jobb: nem GDScript-ből kell manuálisan hívni az újrarenderelést minden alkalommal, nem kell nekünk kezelnünk a textúrát, és esetleges ablakátméretezés esetén megoldani, hogy a megfelelő méretű legyen, illetve natívabban tudjuk a képek összekombinálását is végezni.
 
 == Instancing
 <instancing-fejezet>
@@ -792,7 +792,7 @@ Az instancing fogalma azt jelenti, hogy ugyanazt a modellt többször rajzoljuk 
 
 Ennek a feladatnak az implementációja az @igazi_dinamikus_lathatosag-fejezet. fejezetben bemutatott, dinamikus láthatóság mellett került implementálásra, az @kollab-onallomunka-fejezet. fejezetben bemutatott kódbázisban.
 
-Mind az a kódbázis, mind a korábbiakban bemutatott, úgy oldja meg eddig a kirajzolást, hogy minden egyes paca kap egy extra ID-t, ami azt mondja meg, hogy a pacát a transzformációs mátrixok tömbjében az ID-edik mátrixával kell eltranszformálni a modelltranszformációkor. Ez oldja meg azt, hogy a modellek képesek legyenek máshogy mozogni.
+Mind az a kódbázis, mind a korábbiakban bemutatott, úgy oldja meg eddig a kirajzolást, hogy minden egyes paca kap egy extra ID-t, ami azt mondja meg, hogy a pacát a transzformációs mátrixok tömbjében az ID-edik mátrixával kell transzformálni a modelltranszformációkor. Ez oldja meg azt, hogy a modellek képesek legyenek máshogy mozogni.
 
 #figure(
   image("pictures/instancing_figure.pdf")
@@ -821,9 +821,9 @@ A mérés azt mutatta meg, hogy az instancing láthatóan jelentősen javította
 
 Többszöri tesztelést végrehajtva ugyanezzel a példajelenettel, editor nélküli, illetve editorból történő indítással azt az eredményt kaptam, hogy a memóriahasználat ilyen kis méretű memóriánál nehezebben határozható meg pontosan: néha lényegében ugyanannyi volt mindkét implementációnak a memórialábnyoma. Mivel a memóriahasználat feltehetően adagonként bővül, ez okozhatja a mérés pontatlanságát.
 
-Egyébként a memóriahasználat csökkenése reális: a háttértáron 8.1 MB-ot foglaló modell tömörítetlen, de nem tartalmazza a gömbi harmonikusokat, ami az implementáció egyszerűsége miatt 0-kkal lesz kitöltve. Így egy modell nyers adata körülbelül 34 MB helyet foglal a GPU-n, azaz 9 modell 306 MB méretű.
+Egyébként a memóriahasználat csökkenése reális: a háttértáron 8,1 MB-ot foglaló modell tömörítetlen, de nem tartalmazza a gömbi harmonikusokat, ami az implementáció egyszerűsége miatt 0-kkal lesz kitöltve. Így egy modell nyers adata körülbelül 34 MB helyet foglal a GPU-n, azaz 9 modell 306 MB méretű.
 
-A mérés pontosításához egy másik környezetben (Intel GPU, Wayland) is megmértem a videómemória-használatot a Godot beépített profiling eszközével, és az konzisztensen 1.64 GiB, és 1.02 GiB értékeket adott az instancing nélküli, illetve instancing utáni állapotra, egyébként a fentebbivel azonos demó jelenet során.
+A mérés pontosításához egy másik környezetben (Intel GPU, Wayland) is megmértem a videómemória-használatot a Godot beépített profiling eszközével, és az konzisztensen 1,64 GiB, és 1,02 GiB értékeket adott az instancing nélküli, illetve instancing utáni állapotra, egyébként a fentebbivel azonos demó jelenet során.
 
 == Újravilágíthatóság implementálása
 <relightolas-sajatmunka-fejezet>
@@ -851,9 +851,9 @@ A másik megoldási lehetőség a Godot által nyújtott PBR-számítás haszná
 
 A motorban az általunk használt Forward+ renderer clustered forward renderinget használ #footnote[https://docs.godotengine.org/en/stable/engine_details/architecture/internal_rendering_architecture.html], viszont a saját shaderkóddal az átadható PBR-értékeket kihasználva tudunk egy deferred shading #footnote[https://en.wikipedia.org/wiki/Deferred_shading]-szerű módszert implementálni, amiben a PBR tulajdonságokat textúrákba rendereljük, majd a Godot végzi el a tényleges árnyalást.
 
-Ennek a módszernek viszont hátránya az, hogy pixelenként csak egyetlen árnyalást tudunk végrehajtani, ugyanis egy adag PBR tulajdonságot tudunk csak átadni a motornak. Emiatt egyáltalán nem is tudunk félig átlátszó pacákat kezelni, mivel akkor látszódna mögötte ugyanazon a pixelen egy másik paca, amit szintén árnyalni kéne. Ez elég fájó a Gaussian Splatting esetén, mivel a pacák átlátszósága az egyik fő attrakciója a módszernek. Az pedig nem igazán fog használható eredményt adni, ha az anyagtulajdonságokat blendeljük az átlátszóság szerint, majd azt adjuk át árnyalni.
+Ennek a módszernek viszont hátránya az, hogy pixelenként csak egyetlen árnyalást tudunk végrehajtani, ugyanis egy adag PBR tulajdonságot tudunk csak átadni a motornak. Emiatt egyáltalán nem is tudunk félig átlátszó pacákat kezelni, mivel akkor látszódna mögötte ugyanazon a pixelen egy másik paca, amit szintén árnyalni kéne. Ez elég fájó a Gaussian Splatting esetén, mivel a pacák átlátszósága az egyik fő vonzereje a módszernek. Az pedig nem igazán fog használható eredményt adni, ha az anyagtulajdonságokat blendeljük az átlátszóság szerint, majd azt adjuk át árnyalni.
 
-Egy másik hátrány pedig, hogy a Godot-nak az árnyaláshoz csak a fullscreen quados megoldással lehet átadni az anyagtulajdonságokat (ORM: occlusion, roughness, metallic), és a normálvektorokat, így azt a kódbázist kell előszedni a módszer teszteléséhez, amelyik azt a megjelenítést használja.
+Egy másik hátrány pedig, hogy a Godot-nak az árnyaláshoz csak a fullsc\u{2060}reen quados megoldással lehet átadni az anyagtulajdonságokat (ORM: occlusion, roughness, metallic), és a normálvektorokat, így azt a kódbázist kell előszedni a módszer teszteléséhez, amelyik azt a megjelenítést használja.
 
 A kódbázis elővétele után sürgősen szükséges volt kijavítani egy bugot, ami időközben nagyon problémássá vált: mi hívjuk explicit a render thread-en a kirajzolást, és ez egyből megtörténik a `_process` callback hívása során, a @renderthread_rasterize_gds. kódrészleten látható módon. Ez viszont akkor is meghívódott, amikor az ablak nem volt fókuszban, vagy éppen egyébként a jelenet többi része nem rajzolódott újra, így "felgyűltek" a frissítések. Ez pedig azt okozta, hogy következő alkalommal, amikor újra mozgatni szerette volna a képet az ember, akkor egy nagy szaggatásnak lehetett a tanúja, mielőtt a rendszer életre kelt. Rosszabb esetekben az egész motort is magával vitte a program. A megoldás az lett, hogy a kódrészleten is láthatóan feltételhez kötöttük a raszterizáció hívását, és csak akkor hívjuk meg a frissítést, ha tényleg történt valami változás.
 
@@ -870,7 +870,7 @@ Az eredmény a @relightolhato_mindketshaded. ábra jobb oldalán látható, és 
 
 ==== Javítás nem irányfény esetére
 
-Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától, és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
+Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
 
 #figure(
   image("pictures/relightolhato_spotlight.png")
@@ -889,7 +889,7 @@ Ennél viszont jobb megoldást is fel lehet mutatni: a bár a `VERTEX` beépíte
 ==== Együttes megjelenítés gömbi harmonikusos modellekkel
 <egyuttes-megjelenites-fejezet>
 
-Az előző fejezetben a gömbi harmonikusok betöltését, számítását tulajdonképpen lecseréltük a PBR folyamatra. Viszont egy plugin akkor sokkal könnyebben használható, hogyha ugyanazzal a kódbázissal képes újravilágítható modelleket, és gömbi harmonikusos modelleket is megjeleníteni. Sőt, esetleg még egyszerre is képes mindkét modellfajtát megjeleníteni.
+Az előző fejezetben a gömbi harmonikusok betöltését, számítását tulajdonképpen lecseréltük a PBR folyamatra. Viszont egy plugin akkor sokkal könnyebben használható, hogyha ugyanazzal a kódbázissal képes újravilágítható modelleket és gömbi harmonikusos modelleket is megjeleníteni. Sőt, esetleg még egyszerre is képes mindkét modellfajtát megjeleníteni.
 
 Ezt úgy volt célom megvalósítani, hogy merge-elem az új módosítások branch-ét, és a módosítások előtti változatét, ami tartalmazza a közben implementált, @gltf-beolvasas-fejezet. fejezetben bemutatott GLTF formátum betöltését.
 
@@ -1005,7 +1005,7 @@ Az ő kódbázisa pedig jóval robusztusabb volt: nálam csak előre meghatároz
 === Ikonok, dinamikus láthatóság és instancing Pull Request
 <ikon-dinlat-instancing-pr-fejezet>
 
-A kísérletezés folytatásaként ide is portoltam az @editor-ikonok-fejezet. fejezetben leírt editor ikonokat, illetve az @igazi_dinamikus_lathatosag-fejezet\-beli hatékony dinamikus láthatóságot, és az @instancing-fejezet\-beli instancinget pedig itt implementáltam. Ezekről nyitottam neki issue-kat, ahol egy-egy részletet (például a `.svg.import` fájlok fehérlistázását #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/issues/4]) megbeszéltük, majd a három módosítással egy pull requestet is #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/pull/6]. Ezt ő tesztelte, merge-elte és megköszönte, majd hozzá is adott az acknowledgements-hez #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting#0x0a-acknowledgements].
+A kísérletezés folytatásaként ide is portoltam az @editor-ikonok-fejezet. fejezetben leírt editor ikonokat, illetve az @igazi_dinamikus_lathatosag-fejezet\-beli hatékony dinamikus láthatóságot, az @instancing-fejezet\-beli instancinget pedig itt implementáltam. Ezekről nyitottam neki issue-kat, ahol egy-egy részletet (például a `.svg.import` fájlok fehérlistázását #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/issues/4]) megbeszéltük, majd a három módosítással egy pull requestet is #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/pull/6]. Ezt ő tesztelte, merge-elte és megköszönte, majd hozzá is adott az acknowledgements-hez #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting#0x0a-acknowledgements].
 
 === GLTF import Pull Request
 <gltf-pr-fejezet>
@@ -1091,7 +1091,7 @@ A további integrációs feladatok egy része a modellek lecserélése: a 3-fél
 
 A @teddy_anim_vid. ábrán látható az egyik egység halálának animációja, ami előrebukásból, kis csúszásból, majd föld alá süllyedésből áll. Az irányok és az animálandó node beállítása után minden probléma nélkül működött a GS modellen is, mint ahogyan a háromszöghálós modellen korábban, a bobbing séta animációval együtt. A képek balról jobbra, majd fentről le nézendők.
 
-Mivel a GS modellek dinamikus hozzáadása és törlése nem támogatott, így object poolingot implementáltam. Előre leidéztem a szükséges mennyiségű modellt, majd az új ellenfél idézésekor `RemoteTransform3D`-t #footnote[https://docs.godotengine.org/en/stable/classes/class_remotetransform3d.html] használva a megfelelő node-hoz kötöttem a látható modellt. Halálkor pedig visszaadtam a modellt a poolnak. Ez picit nehézkesebbé, és nem drop-in replacementté tette ezt a megoldást, mivel az eddigi jelenetöröklési hierarchia, és gyerekként felülírt modell helyett muszáj volt a szülőnek is tudni a lehetséges ellenféltípusokról, hogy a megfelelő modellt tudja a pooltól kérni. Cserébe viszont megoldotta a módszer a dinamikus ellenfél-idézést és megsemmisítést.
+Mivel a GS modellek dinamikus hozzáadása és törlése nem támogatott, így object poolingot implementáltam. Előre példányosítottam a szükséges mennyiségű modellt, majd az új ellenfél idézésekor `RemoteTransform3D`-t #footnote[https://docs.godotengine.org/en/stable/classes/class_remotetransform3d.html] használva a megfelelő node-hoz kötöttem a látható modellt. Halálkor pedig visszaadtam a modellt a poolnak. Ez picit nehézkesebbé, és nem drop-in replacementté tette ezt a megoldást, mivel az eddigi jelenetöröklési hierarchia, és gyerekként felülírt modell helyett muszáj volt a szülőnek is tudni a lehetséges ellenféltípusokról, hogy a megfelelő modellt tudja a pooltól kérni. Cserébe viszont megoldotta a módszer a dinamikus ellenfél-idézést és megsemmisítést.
 
 A konverzió végső eredménye a @what_end_result. ábrán látható, és ezután az elvárásoknak megfelelően a játék ugyanúgy játszható, mint eddig.
 
@@ -1104,7 +1104,7 @@ A licenc még említésre méltó, ugyanis a játék projekt GPL-3.0 licencű, �
 
 == Asset Library plugin kontribúciók
 
-A plugin könnyen letölthető, és betehető Godot projektekbe a @dipterv-github-repo GitHub repository különböző ágaiból letöltve. Egy másik lehetőség a terjesztésre a Godot Asset Library #footnote[https://godotengine.org/asset-library/asset], ahova fel lehet pluginokat is tölteni, és ezek az editoron belülről is betehetők a motorba. Én fontolgattam a feltöltést, viszont végül a projekt fragmentáltsága, szerteágazósága miatt (különböző ágakon különböző architektúrájú megoldásokat teszteltem), illetve a közben megjelent @kinai-repo-fejezet. fejezetben bemutatott projekt miatt úgy gondoltam, hogy nem adna annyit az ökoszisztémához egy másik asset library bejegyzés.
+A plugin könnyen letölthető, és betehető Godot projektekbe a @dipterv-github-repo GitHub repository különböző ágaiból letöltve. Egy másik lehetőség a terjesztésre a Godot Asset Library #footnote[https://godotengine.org/asset-library/asset], ahova fel lehet pluginokat is tölteni, és ezek az editoron belülről is betehetők a motorba. Én fontolgattam a feltöltést, viszont végül a projekt töredezettsége, szerteágazósága miatt (különböző ágakon különböző architektúrájú megoldásokat teszteltem), illetve a közben megjelent @kinai-repo-fejezet. fejezetben bemutatott projekt miatt úgy gondoltam, hogy nem adna annyit az ökoszisztémához egy másik asset library bejegyzés.
 
 A munkám egy része viszont az @kollab-onallomunka-fejezet. fejezetnek köszönhetően így is fent van az asset library-ben: a diplomaterv írásakor a GLTF importer kivételével a többi kontribúció már benne van a letölthető verziójában a GDGS #footnote[https://godotengine.org/asset-library/asset/5076] pluginnak.
 
@@ -1124,7 +1124,7 @@ Vegyük észre, hogy most már 3 különböző fajta világítási, fénnyel kap
 
 Másrészt minden pacának lehetnek anyagtulajdonságai (például roughness, metallic), illetve normálvektora, aminek segítségével el tudjuk végezni az újravilágítást pacánként. Ez a gyakorlatban nekünk a Mesh2Splat (@mesh2splat-program-fejezet. fejezet) kimenetét jelenti.
 
-Harmadrészt pedig, amennyiben egy gömbi harmonikusos, vagy anélküli modellünk van, és mégis figyelembe szeretnénk venni a jelenetbeli fényeket, akkor valamilyen módon ki kell találni az előbb említett paraméterekre értelmes értékeket. Ez az anyagtulajdonságok esetén nem nehéz, a probléma a normálvektorral van. A @kinai-repo-fejezet\-beli implementációban értelmezésem szerint ehhez szükséges a voxel mező, az ambient occlusion és konfidenciája mellett. Az én @relightolas-sajatszamitas-fejezet\-beli implementációm is implementált egy sokkal egyszerűbb, normálvektor-becslő módszert: minden egyes gaussi eloszlású blob legkisebb kiterjedésének irányát veszi a normálvektornak. Ez elméletileg logikus, mivel egy felület esetén a paca a felületre merőleges irányba kellene, hogy a legkisebb kiterjedéssel rendelkezzen. Viszont a gyakorlatban ilyen formában nem adott használható eredményt, amint a @teddy_bonsai_rossznormal_relit. ábra is mutatja.
+Harmadrészt pedig, amennyiben egy gömbi harmonikusos, vagy anélküli modellünk van, és mégis figyelembe szeretnénk venni a jelenetbeli fényeket, akkor valamilyen módon ki kell találni az előbb említett paraméterekre értelmes értékeket. Ez az anyagtulajdonságok esetén nem nehéz, a probléma a normálvektorral van. A @kinai-repo-fejezet\-beli implementációban értelmezésem szerint ehhez szükséges a voxel mező, az ambient occlusion és konfidenciája mellett. Az én @relightolas-sajatszamitas-fejezet\-beli implementációm is megvalósított egy sokkal egyszerűbb, normálvektor-becslő módszert: minden egyes gaussi eloszlású blob legkisebb kiterjedésének irányát veszi a normálvektornak. Ez elméletileg logikus, mivel egy felület esetén a paca a felületre merőleges irányba kellene, hogy a legkisebb kiterjedéssel rendelkezzen. Viszont a gyakorlatban ilyen formában nem adott használható eredményt, amint a @teddy_bonsai_rossznormal_relit. ábra is mutatja.
 
 === Összehasonlítás
 
@@ -1161,14 +1161,14 @@ A saját implementációk által megjelenített Suzanne értékelése és össze
   , caption: [Bonsai: bal oldalt az eredeti modell, jobb oldalt GDGS által újravilágítva]
 ) <bonsai_gdgs_relit>
 
-A GDGS mivel teljesen más módszert használ, így az eredményei is teljesen mások lesznek, ettől érdekes az összehasonlítás. A @teddy_gdgs_relit\-@bonsai_gdgs_relit. ábrákon láthatóak a Teddy és Bonsai modellek újravilágítás nélkül, illetve újravilágítással. Habár azért például a Teddy-nél lehet látni a használt voxeleket, az eredmény mégis impresszív. Ahhoz képest, hogy a modelleknek nem volt semmi újravilágítási információja, a program képes volt teljesen értelmes megvilágítást alkalmazni. A látható voxelhatárok ellen pedig lehetséges a felbontás minőségét állítani. A bonsai esetén az újravilágításon felül még a gömbi harmonikusok is alkalmazva vannak, látható a fatörzs megcsillanása, viszont ez kérésre kikapcsolható. Ami kevésbé impresszív viszont, az a Suzanne újravilágítása: a @suzanne_gdgs_relit. ábrán láthatóan a Mesh2Splat kimenete nem kompatibilis a GDGS újravilágításával. Ezt az újravilágítási paraméterek állítása, például voxelméret sem oldotta meg. Kikapcsolt újravilágítás esetén pedig a modell teljesen egyszínű, így csak a körvonala látszik, a részletek, alak nem.
+Mivel a GDGS teljesen más módszert használ, így az eredményei is teljesen mások lesznek, ettől érdekes az összehasonlítás. A @teddy_gdgs_relit\-@bonsai_gdgs_relit. ábrákon láthatóak a Teddy és Bonsai modellek újravilágítás nélkül, illetve újravilágítással. Habár azért például a Teddy-nél lehet látni a használt voxeleket, az eredmény mégis impresszív. Ahhoz képest, hogy a modelleknek nem volt semmi újravilágítási információja, a program képes volt teljesen értelmes megvilágítást alkalmazni. A látható voxelhatárok ellen pedig lehetséges a felbontás minőségét állítani. A bonsai esetén az újravilágításon felül még a gömbi harmonikusok is alkalmazva vannak, látható a fatörzs megcsillanása, viszont ez kérésre kikapcsolható. Ami kevésbé impresszív viszont, az a Suzanne újravilágítása: a @suzanne_gdgs_relit. ábrán láthatóan a Mesh2Splat kimenete nem kompatibilis a GDGS újravilágításával. Ezt az újravilágítási paraméterek állítása, például voxelméret sem oldotta meg. Kikapcsolt újravilágítás esetén pedig a modell teljesen egyszínű, így csak a körvonala látszik, a részletek, alak nem.
 
 #figure(
   image("pictures/suzanne_gdgs_relit.png")
   , caption: [Suzanne, GDGS általi újravilágítási kísérlettel]
 ) <suzanne_gdgs_relit>
 
-Egy apró megjegyzés, amit ReconWorldLab is megjegyzett @gdgs-relighting-doc, hogy amennyiben egy valós, felvett, paraméteroptimalizált jelenetet világítunk újra, akkor az tulajdonképpen kétszer lesz megvilágítva. Ugyanis az eredeti felvételkor is voltak már a valódi jelenetben fényforrások, amik esetleg megcsillanásokat, árnyékokat, sötétebb, világosabb részeket eredményeztek, és ezt mi nem tudjuk kiszedni a jelenetből. A gömbi harmonikusok kikapcsolása megcsillanások esetén segíthet, de legfeljebb egy nagyon apró részét oldja meg a kérdésnek. Esetleg létezhet olyan program, ami az újravilágítási paramétereket megpróbálja kitalálni például a gömbi harmonikusokból, esetleg különböző megvilágítással körbefotózott modellből, de ez egy nagyon nehéz feladatnak tűnik.
+Egy apró megjegyzés, amit ReconWorldLab is megjegyzett @gdgs-relighting-doc, hogy amennyiben egy valós, felvett, paraméteroptimalizált jelenetet világítunk újra, akkor az tulajdonképpen kétszer lesz megvilágítva. Ugyanis az eredeti felvételkor is voltak már a valódi jelenetben fényforrások, amik esetleg megcsillanásokat, árnyékokat, sötétebb, világosabb részeket eredményeztek, és ezt mi nem tudjuk kiszedni a jelenetből. A gömbi harmonikusok kikapcsolása megcsillanások esetén segíthet, de legfeljebb egy nagyon apró részét oldja meg a kérdésnek. Létezhet olyan program, ami az újravilágítási paramétereket megpróbálja kitalálni például a gömbi harmonikusokból, esetleg különböző megvilágítással körbefotózott modellből, de ez egy nagyon nehéz feladatnak tűnik.
 
 Összességében azt szükséges mondani, hogy nincs egyféle jó megoldás az újravilágításra, a megfelelő megoldás mind a használt modelltől, mind a felhasználás körülményeitől függ. Így egy ideális pluginnak szükséges az összes lehetséges módszert a felhasználó számára elérhetővé tenni, hogy a beállítások segítségével a saját alkalmazási környezetére tudja szabni a megjelenítést. Ezt a GDGS elég jól csinálja, csak a modellel érkező újravilágítási paramétereket nem tudja felhasználni.
 
@@ -1362,7 +1362,7 @@ A mindenki számára szabadon letölthető plugin-változataim, illetve a másik
   ],
 )
 
-
+#pagebreak()
 = Kitérő: Typst
 <kitero-typst-fejezet>
 
