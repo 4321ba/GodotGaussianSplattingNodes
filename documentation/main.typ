@@ -267,16 +267,16 @@ A Mesh2Splat az Electronic Arts GitHub felületén elérhető konvertáló progr
 
 Számunkra a @relightolhatosag-bemutatas-fejezet. fejezetben taglalt újravilágításhoz hasznos, szükséges, mivel az exportálás eredményeként a pacáknak (blob-oknak) PBR anyagtulajdonságokat is ad, a @religtholhato-ply-format. fejezetben leírt formátum részeként.
 
-#figure(
-  image("pictures/mesh2splat_suzanne.png")
-  , caption: [A Mesh2Splat konvertáló program betölti Suzanne-t]
-) <mesh2splat_suzanne>
-
 ==== Linux port
 
 A programot cross-platform keretrendszerben írták meg, C++-t, OpenGL-t és ImGui-t használ, viszont nem volt sosem tesztelve Linuxon. Így ahhoz, hogy könnyen használni tudjam, bizonyos módosításokat el kellett végeznem a programon. A legfőbb módosítások pár fájlnév nagybetűjének átírása, pár Windows-only include lecserélése, és a fájltallózásnál az útvonalban egy javítás volt.
 
 A problémáról nyitottam egy issue-t #footnote[https://github.com/electronicarts/mesh2splat/issues/2], majd a maintainer kérésére egy pull requestet is #footnote[https://github.com/electronicarts/mesh2splat/pull/7]. Sajnos a változtatás végül nem lett merge-elve, feltételezhetően idő- vagy motivációhiány miatt, habár több embertől érkezett rá pozitív visszajelzés. Később egy másik contributor szintén elvégezte #footnote[https://github.com/electronicarts/mesh2splat/pull/22] a Linux támogatáshoz szükséges változtatásokat, amik már némiképp mások voltak, mivel a kódbázis is változott, és ez szerencsére merge-elve lett, így a projekt jelenleg már támogatja a Linuxon történő fordítást és futtatást is.
+
+#figure(
+  image("pictures/mesh2splat_suzanne.png")
+  , caption: [A Mesh2Splat konvertáló program Linuxon betölti Suzanne-t]
+) <mesh2splat_suzanne>
 
 === SplatTransform
 <splattransform-fejezet>
@@ -555,6 +555,8 @@ A root node feladata, a node-ok összegyűjtése, picit bonyolultabb volt, és n
 
 A transzformok rasterizernek való képkockánkénti továbbítása viszont aktuális maradt, és az @pull_rootnode_gdscr. kódrészleten látható módon történik.
 
+Fontos limitáció, hogy ezzel a megoldással nem támogatott új objektumok futásidejű létrehozása, eltüntetése, és láthatatlanná, illetve láthatóvá tétele sem. Ez majd szintén az @pull-vagy-push-fejezet. fejezetben kerül finomításra.
+
 #figure(```py
 var splat_meshes : Array[SplatMesh] = []
 ...
@@ -568,8 +570,6 @@ func _process(delta: float) -> void:
 ```, caption: [A gyökér vagy autoload továbbítja a transzformokat a rasterizernek]
 ) <pull_rootnode_gdscr>
 
-Fontos limitáció, hogy ezzel a megoldással nem támogatott új objektumok futásidejű létrehozása, eltüntetése, és láthatatlanná, illetve láthatóvá tétele sem. Ez majd szintén az @pull-vagy-push-fejezet. fejezetben kerül finomításra.
-
 Szükséges megemlíteni még a szálakat, ugyanis a rasterizer függvényeit alapvetően a render thread-en hívjuk, az objektum-transzformációk feltöltése viszont, a kameratranszformációk lekérdezéséhez hasonlóan a fő szálon történik.
 
 == Mélységhelyes összekombinálás
@@ -579,12 +579,12 @@ A motor által generált és megjelenített háromszöghálós modellek, példá
 
 Ahhoz, hogy ezt az elvárt módon meg tudjuk jeleníteni, össze kell a két képet kombinálni, a mélység alapján. A Godot a saját maga által számított háromszöghálós modelleket tartalmazó kép mélységértékeit tudja, nekünk a saját kódban számolt kép mélységértékeit kell előállítanunk. Első körben, hogyha az átlátszóságot nem vesszük figyelembe, mindkét kép minden pixeléhez eltárolunk egy mélységértéket, és azt a színt jelenítjük meg, amelyik kép azon a pixelen a kamerához közelebb van.
 
+A @depth_combination. ábrán láthatóak a korábbról ismert repülő alakú kapszulák. Ezek az útvonalat követve mozogtak is, így lehetővé téve különböző mélységértékek tesztelését. A képernyőkép készítésekor még hiányzott egy transzformációs lépés ( `0..1` és `-1..1` range között), így a határ, ahol a két kép kombinálásának határa van, eltolódott, és a kapszulák irreálisan nagynak tűnnek. Ez később javítva lett. A tartomány szempontjából szintén fontos megemlíteni, hogy a Godot 4.3-tól fordított mélységértékeket használ #footnote[https://godotengine.org/article/introducing-reverse-z/], `1.0` a közeli sík, és `0.0` a távoli.
+
 #figure(
   image("pictures/depth_combination.png")
   , caption: [A mélység kombinálásának tesztelése a vonatos jelenettel és kapszulákkal]
 ) <depth_combination>
-
-A @depth_combination. ábrán láthatóak a korábbról ismert repülő alakú kapszulák. Ezek az útvonalat követve mozogtak is, így lehetővé téve különböző mélységértékek tesztelését. A képernyőkép készítésekor még hiányzott egy transzformációs lépés ( `0..1` és `-1..1` range között), így a határ, ahol a két kép kombinálásának határa van, eltolódott, és a kapszulák irreálisan nagynak tűnnek. Ez később javítva lett. A tartomány szempontjából szintén fontos megemlíteni, hogy a Godot 4.3-tól fordított mélységértékeket használ #footnote[https://godotengine.org/article/introducing-reverse-z/], `1.0` a közeli sík, és `0.0` a távoli.
 
 Ennek a feladatnak a programkódban történő megvalósítása már komplexebb volt. Először is a projekciót végző shader kódból továbbítani kellett a kamerától vett távolságot, ehhez a következő lett a helyes kód:
 
@@ -807,8 +807,6 @@ A @instancing_figure. ábrán szereplő példán részletesebben bemutatva: van 
 
 A munka sikerességét leginkább a memóriahasználattal lehet ellenőrizni. Ennek végrehajtásához a tesztjelenethez hozzáadtam 10 db autót a @instancingelott\-@instancingutan. ábrákon láthatóan, és megmértem a memóriahasználatot az instancing előtti verzióval, és az instancinget használó verzióval. A méréshez az `nvidia-smi` parancsot használtam, mivel a desktopomban NVIDIA grafikus kártya van.
 
-A mérés azt mutatta meg, hogy az instancing láthatóan jelentősen javította a memóriahasználatot: friss indítás után a @instancingelott. ábrán 1207 MiB-t használt az instancing előtti állapot, míg a @instancingutan. ábrán 818 MiB-t az instancinget használó állapot.
-
 #figure(
   image("pictures/instancing_elott.png")
   , caption: [Instancing nélküli memóriahasználat]
@@ -819,6 +817,8 @@ A mérés azt mutatta meg, hogy az instancing láthatóan jelentősen javította
   , caption: [Instancing utáni memóriahasználat]
 ) <instancingutan>
 
+A mérés azt mutatta meg, hogy az instancing láthatóan jelentősen javította a memóriahasználatot: friss indítás után a @instancingelott. ábrán 1207 MiB-t használt az instancing előtti állapot, míg a @instancingutan. ábrán 818 MiB-t az instancinget használó állapot.
+
 Többszöri tesztelést végrehajtva ugyanezzel a példajelenettel, editor nélküli, illetve editorból történő indítással azt az eredményt kaptam, hogy a memóriahasználat ilyen kis méretű memóriánál nehezebben határozható meg pontosan: néha lényegében ugyanannyi volt mindkét implementációnak a memórialábnyoma. Mivel a memóriahasználat feltehetően adagonként bővül, ez okozhatja a mérés pontatlanságát.
 
 Egyébként a memóriahasználat csökkenése reális: a háttértáron 8,1 MB-ot foglaló modell tömörítetlen, de nem tartalmazza a gömbi harmonikusokat, ami az implementáció egyszerűsége miatt 0-kkal lesz kitöltve. Így egy modell nyers adata körülbelül 34 MB helyet foglal a GPU-n, azaz 9 modell 306 MB méretű.
@@ -828,14 +828,14 @@ A mérés pontosításához egy másik környezetben (Intel GPU, Wayland) is meg
 == Újravilágíthatóság implementálása
 <relightolas-sajatmunka-fejezet>
 
-A @relightolhatosag-bemutatas-fejezet. fejezetben bemutatott újravilágítás, újraszínezés technológiája egy komplex téma. Mi ennek a problémának azt a részhalmazát fogjuk megoldani, ami a @mesh2splat-program-fejezet. fejezetben bemutatott program kimenetét tudja jól megjeleníteni, újrafényezni. A bemeneti fájlformátum tehát a @religtholhato-ply-format. fejezetben tárgyalt PLY formátum lesz.
-
-Az implementáció lehetőségeinek felmérésekor többféle megoldás is célravezetőnek tűnt, mindkettő a saját erősségeivel és gyengeségeivel. Végül arra jutottam, hogy mindkettőt megvalósítom, összehasonlítási céllal.
-
 #figure(
   image("pictures/relightolhato_mindketshaded.png")
   , caption: [Suzanne, a Blender majom megvilágítva általunk, illetve Godot által]
 ) <relightolhato_mindketshaded>
+
+A @relightolhatosag-bemutatas-fejezet. fejezetben bemutatott újravilágítás, újraszínezés technológiája egy komplex téma. Mi ennek a problémának azt a részhalmazát fogjuk megoldani, ami a @mesh2splat-program-fejezet. fejezetben bemutatott program kimenetét tudja jól megjeleníteni, újrafényezni. A bemeneti fájlformátum tehát a @religtholhato-ply-format. fejezetben tárgyalt PLY formátum lesz.
+
+Az implementáció lehetőségeinek felmérésekor többféle megoldás is célravezetőnek tűnt, mindkettő a saját erősségeivel és gyengeségeivel. Végül arra jutottam, hogy mindkettőt megvalósítom, összehasonlítási céllal.
 
 === Saját fényszámítással
 <relightolas-sajatszamitas-fejezet>
@@ -872,19 +872,19 @@ Az eredmény a @relightolhato_mindketshaded. ábra jobb oldalán látható, és 
 
 Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
 
+A @relightolhato_spotlight. ábrán látható a megvilágítás eredménye, bal oldalon a helytelen világbeli pozíció átadásával, míg a jobb oldalon a helyes pozícióval. Az első javítási kísérlet pedig inkább egy workaround, mint egy tökéletes megoldás: sajnos a Godot nem fogadja el a koordinátákat bemenetként a fragment shaderben, így muszáj a vertex shadert használni a változó írásához. Viszont a mi modellünk nem háromszögháló alapú, hanem lényegében ebből a szempontból egy téglalap, így az az ötlet, hogy osszuk fel a téglalapot például 128x128 kis téglalapra, majd a csúcspontokat "terítsük rá" a GS jelenetre, mint egy lepedőt. Így az adott pixeleken a világbeli koordináta elég közel lesz az adott GS modell tényleges világbeli koordinátájához, és az árnyalás helyesen tud működni. Néhol, a modell határánál lehet látni némi pontatlanságot, de összességében a módszer minőségéhez képest a végeredmény teljesen rendben van.
+
 #figure(
   image("pictures/relightolhato_spotlight.png")
   , caption: [Suzanne, a Blender majom megvilágítva Godot által egy spotlighttal]
 ) <relightolhato_spotlight>
 
-A @relightolhato_spotlight. ábrán látható a megvilágítás eredménye, bal oldalon a helytelen világbeli pozíció átadásával, míg a jobb oldalon a helyes pozícióval. Az első javítási kísérlet pedig inkább egy workaround, mint egy tökéletes megoldás: sajnos a Godot nem fogadja el a koordinátákat bemenetként a fragment shaderben, így muszáj a vertex shadert használni a változó írásához. Viszont a mi modellünk nem háromszögháló alapú, hanem lényegében ebből a szempontból egy téglalap, így az az ötlet, hogy osszuk fel a téglalapot például 128x128 kis téglalapra, majd a csúcspontokat "terítsük rá" a GS jelenetre, mint egy lepedőt. Így az adott pixeleken a világbeli koordináta elég közel lesz az adott GS modell tényleges világbeli koordinátájához, és az árnyalás helyesen tud működni. Néhol, a modell határánál lehet látni némi pontatlanságot, de összességében a módszer minőségéhez képest a végeredmény teljesen rendben van.
-
-Ennél viszont jobb megoldást is fel lehet mutatni: a bár a `VERTEX` beépített változó a fragment shaderből valóban nem írható, de pont ennek a problémának a feloldására hozták létre a `LIGHT_VERTEX` #footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html] változót, aminek az értékét az árnyaláshoz a fragment részből is lehet változtatni. Ennek használatával nemcsak tisztább implementációt kapunk, hanem a @relightolhato_spotlight2. ábrán láthatóan a modell határánál látható pontatlanság is megszűnik.
-
 #figure(
   image("pictures/relightolhato_spotlight2.png")
   , caption: [Suzanne spotlight alatt, bal: lepedővel, jobb: `LIGHT_VERTEX` változóval]
 ) <relightolhato_spotlight2>
+
+Ennél viszont jobb megoldást is fel lehet mutatni: a bár a `VERTEX` beépített változó a fragment shaderből valóban nem írható, de pont ennek a problémának a feloldására hozták létre a `LIGHT_VERTEX` #footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html] változót, aminek az értékét az árnyaláshoz a fragment részből is lehet változtatni. Ennek használatával nemcsak tisztább implementációt kapunk, hanem a @relightolhato_spotlight2. ábrán láthatóan a modell határánál látható pontatlanság is megszűnik.
 
 ==== Együttes megjelenítés gömbi harmonikusos modellekkel
 <egyuttes-megjelenites-fejezet>
@@ -893,12 +893,12 @@ Az előző fejezetben a gömbi harmonikusok betöltését, számítását tulajd
 
 Ezt úgy volt célom megvalósítani, hogy merge-elem az új módosítások branch-ét, és a módosítások előtti változatét, ami tartalmazza a közben implementált, @gltf-beolvasas-fejezet. fejezetben bemutatott GLTF formátum betöltését.
 
-Ez nem egy egyszerű merge-elési folyamat volt, mivel a gömbi harmonikusok működéséhez meg kellett tartani azt a kódrészletet, amihez az egyik branch nem nyúlt, a másik pedig kitörölte. Összességében viszont mégis viszonylag könnyen ment. Az adat formátumának kérdésére a megoldás pedig az lett, hogy mindkét attribútumhalmazt elmentjük. Ez összesen 64 float, a fájlban nem található értékeket pedig alapértelmezett értékekkel töltjük fel. A shader ezek alapján el tudja végezni mindkét árnyalást, aminek az eredménye a @relightable_and_sh_together. ábrán látható is.
-
 #figure(
   image("pictures/relightable_and_sh_together.png")
   , caption: [Az újravilágítható Suzanne és a gömbi harmonikusos GLB bonsai egy kódbázisból van kirajzolva]
 ) <relightable_and_sh_together>
+
+Ez nem egy egyszerű merge-elési folyamat volt, mivel a gömbi harmonikusok működéséhez meg kellett tartani azt a kódrészletet, amihez az egyik branch nem nyúlt, a másik pedig kitörölte. Összességében viszont mégis viszonylag könnyen ment. Az adat formátumának kérdésére a megoldás pedig az lett, hogy mindkét attribútumhalmazt elmentjük. Ez összesen 64 float, a fájlban nem található értékeket pedig alapértelmezett értékekkel töltjük fel. A shader ezek alapján el tudja végezni mindkét árnyalást, aminek az eredménye a @relightable_and_sh_together. ábrán látható is.
 
 == Fájlformátumok implementálása
 
@@ -911,6 +911,10 @@ Ennek a motivációja az, hogy a projekt elején többféle modellt szerettem vo
 A formátumot magát nem szükséges nekünk parszolni, mivel a @supersplat-fejezet. fejezetben bemutatott SuperSplat editorja képes konvertálni `.splat` formátumból `.ply` fájllá. Szükséges viszont a `.ply` beolvasást robusztusabbá tenni, mivel a konvertált fájl, és az eddigi, beolvasott `.ply` fájlok formátuma nem teljesen egyezik meg.
 
 Az eltérés két formában ölt testet: egyrészt a tulajdonságok közül sok hiányzik, másrészt pedig a sorrendjük nem egyezik meg a korábban megszokottal. Az örökölt beolvasófüggvény eddig egyikre sincs felkészítve.
+
+A @ply_formatum_splatbol_txt. blokkban látható az a fejléc, amit parszolni szeretnénk, és a @ply_formatum_eredeti_txt. blokkban pedig azon property-k listája, amiket az eredeti beolvasó be tudott olvasni. A tulajdonságokon kívül a header többi része megegyezik.
+
+A hiányzó értékek a gömbi harmonikusok, illetve a normálvektor (amit a beolvasó ez esetben nem használ fel), így semmi probléma nem adódik abból, hogyha 0-ra inicializáljuk az ismeretlen tulajdonságokat. A többi adatot pedig át kell rendezni, hogy a megfelelő sorrendben történjen a beolvasásuk. Ezeket a @parsefuggveny-gds. kódrészleten látható parse függvény el tudja végezni. A kód több revízión átment, és most már a ply importer része, de a logikája változatlan maradt.
 
 #figure(```
 ply
@@ -938,10 +942,6 @@ end_header
 x, y, z, nx, ny, nz, f_dc_0, f_dc_1, f_dc_2, f_rest_0, f_rest_1, f_rest_2, f_rest_3, f_rest_4, f_rest_5, f_rest_6, f_rest_7, f_rest_8, f_rest_9, f_rest_10, f_rest_11, f_rest_12, f_rest_13, f_rest_14, f_rest_15, f_rest_16, f_rest_17, f_rest_18, f_rest_19, f_rest_20, f_rest_21, f_rest_22, f_rest_23, f_rest_24, f_rest_25, f_rest_26, f_rest_27, f_rest_28, f_rest_29, f_rest_30, f_rest_31, f_rest_32, f_rest_33, f_rest_34, f_rest_35, f_rest_36, f_rest_37, f_rest_38, f_rest_39, f_rest_40, f_rest_41, f_rest_42, f_rest_43, f_rest_44, opacity, scale_0, scale_1, scale_2, rot_0, rot_1, rot_2, rot_3
 ```, caption: [Az eredeti beolvasó függvény által támogatott `.ply` tulajdonságok listája]
 ) <ply_formatum_eredeti_txt>
-
-A @ply_formatum_splatbol_txt. blokkban látható az a fejléc, amit parszolni szeretnénk, és a @ply_formatum_eredeti_txt. blokkban pedig azon property-k listája, amiket az eredeti beolvasó be tudott olvasni. A tulajdonságokon kívül a header többi része megegyezik.
-
-A hiányzó értékek a gömbi harmonikusok, illetve a normálvektor (amit a beolvasó ez esetben nem használ fel), így semmi probléma nem adódik abból, hogyha 0-ra inicializáljuk az ismeretlen tulajdonságokat. A többi adatot pedig át kell rendezni, hogy a megfelelő sorrendben történjen a beolvasásuk. Ezeket a @parsefuggveny-gds. kódrészleten látható parse függvény el tudja végezni. A kód több revízión átment, és most már a ply importer része, de a logikája változatlan maradt.
 
 Természetesen ez az importer sincs bármilyen PLY fájl beolvasására felkészítve, illetve bármilyen hiba lekezelésére, de a fejezet céljára megfelel.
 
@@ -1073,32 +1073,34 @@ A megoldást az jelentette, hogy a kamera feltöltő scriptnek a process priorit
 
 A When Hamsters Attack TD egy When Penguins Attack TD #footnote[https://armorgames.com/play/4600/when-penguins-attack-td] által ihletett, 3D grafikával rendelkező toronyvédő játék, amit a Játékfejlesztés labor című tárgy nagy házi feladataként készítettem Godot-ban @when-hamsters-attack-td. Egy példa képernyőkép az eredeti játékról a @what_original_screenshot. ábrán látható. Második példafelhasználásként ennek a játéknak az ellenfeleit cserélem le pontfelhős modellekre.
 
-Mivel ez a példafelhasználás a projekt végén történt, így a fentebb leírt feature-ök jó része rendelkezésre állt. A változatok közül az @egyuttes-megjelenites-fejezet\-beli munka eredményeként előállt branch-et használtam.
-
-Az integráció szempontjából legfontosabb, hogy a plugin különválasztása megtörtént, így jóval egyszerűbben el lehet addig jutni, hogy a pályán a játszható játék mellett egy GS modellt is meg lehet jeleníteni. Ehhez lényegében a mappa projektbe másolásán, a plugin bekapcsolásán és egy újraindításon kívül mást nem is kell csinálni. A `SplatCloud3D` node-ot be lehet tenni bármelyik jelenetbe, és az editorban, illetve futtatáskor is látszik a modell, ha helyesen lett importálva.
-
 #figure(
   image("pictures/what_original_screenshot.png")
   , caption: [Példa képernyőkép a When Hamsters Attack TD játékról]
 ) <what_original_screenshot>
 
+Mivel ez a példafelhasználás a projekt végén történt, így a fentebb leírt feature-ök jó része rendelkezésre állt. A változatok közül az @egyuttes-megjelenites-fejezet\-beli munka eredményeként előállt branch-et használtam.
+
+Az integráció szempontjából legfontosabb, hogy a plugin különválasztása megtörtént, így jóval egyszerűbben el lehet addig jutni, hogy a pályán a játszható játék mellett egy GS modellt is meg lehet jeleníteni. Ehhez lényegében a mappa projektbe másolásán, a plugin bekapcsolásán és egy újraindításon kívül mást nem is kell csinálni. A `SplatCloud3D` node-ot be lehet tenni bármelyik jelenetbe, és az editorban, illetve futtatáskor is látszik a modell, ha helyesen lett importálva.
+
 A további integrációs feladatok egy része a modellek lecserélése: a 3-féle ellenfél modelljét a plüssmacira, a Toyotára és a bonsai fára cserélem le. A bonsai fa alatt otthagyom az eredeti modell lánctalpát, így a két modell együtt adja az ellenfelet. Külön figyelmet igényelt az irány, mivel az új modellek nem feltétlen ugyanabba az irányba néztek, mint az eredetiek, illetve a scriptekben is figyelni kellett, hogy a megfelelő referenciákat lecseréljem az új modellekre. Semmi nem használta a `MeshInstance3D`-séget, de használva volt például a transzform, animációhoz.
+
+A @teddy_anim_vid. ábrán látható az egyik egység halálának animációja, ami előrebukásból, kis csúszásból, majd föld alá süllyedésből áll. Az irányok és az animálandó node beállítása után minden probléma nélkül működött a GS modellen is, mint ahogyan a háromszöghálós modellen korábban, a bobbing séta animációval együtt. A képek balról jobbra, majd fentről le nézendők.
 
 #figure(
   image("pictures/teddy_anim_vid.png")
   , caption: [Az infantry animációja működik a teddy modellen]
 ) <teddy_anim_vid>
 
-A @teddy_anim_vid. ábrán látható az egyik egység halálának animációja, ami előrebukásból, kis csúszásból, majd föld alá süllyedésből áll. Az irányok és az animálandó node beállítása után minden probléma nélkül működött a GS modellen is, mint ahogyan a háromszöghálós modellen korábban, a bobbing séta animációval együtt. A képek balról jobbra, majd fentről le nézendők.
-
-Mivel a GS modellek dinamikus hozzáadása és törlése nem támogatott, így object poolingot implementáltam. Előre példányosítottam a szükséges mennyiségű modellt, majd az új ellenfél idézésekor `RemoteTransform3D`-t #footnote[https://docs.godotengine.org/en/stable/classes/class_remotetransform3d.html] használva a megfelelő node-hoz kötöttem a látható modellt. Halálkor pedig visszaadtam a modellt a poolnak. Ez picit nehézkesebbé, és nem drop-in replacementté tette ezt a megoldást, mivel az eddigi jelenetöröklési hierarchia, és gyerekként felülírt modell helyett muszáj volt a szülőnek is tudni a lehetséges ellenféltípusokról, hogy a megfelelő modellt tudja a pooltól kérni. Cserébe viszont megoldotta a módszer a dinamikus ellenfél-idézést és megsemmisítést.
-
-A konverzió végső eredménye a @what_end_result. ábrán látható, és ezután az elvárásoknak megfelelően a játék ugyanúgy játszható, mint eddig.
+Mivel a GS modellek dinamikus hozzáadása és törlése nem támogatott, így object poolingot implementáltam. Előre példányosítottam a szükséges mennyiségű modellt, majd az új ellenfél idézésekor `RemoteTransform3D`-t #footnote[https://docs.godotengine.org/en/stable/classes/class_remotetransform3d.html] használva a megfelelő node-hoz kötöttem a látható modellt. Halálkor pedig visszaadtam a modellt a poolnak.
 
 #figure(
   image("pictures/what_end_result.png")
   , caption: [A lecserélt modellekkel ugyanúgy játszható a játék]
 ) <what_end_result>
+
+Ez picit nehézkesebbé, és nem drop-in replacementté tette ezt a megoldást, mivel az eddigi jelenetöröklési hierarchia, és gyerekként felülírt modell helyett muszáj volt a szülőnek is tudni a lehetséges ellenféltípusokról, hogy a megfelelő modellt tudja a pooltól kérni. Cserébe viszont megoldotta a módszer a dinamikus ellenfél-idézést és megsemmisítést.
+
+A konverzió végső eredménye a @what_end_result. ábrán látható, és ezután az elvárásoknak megfelelően a játék ugyanúgy játszható, mint eddig.
 
 A licenc még említésre méltó, ugyanis a játék projekt GPL-3.0 licencű, így a módosított projekt is szükségszerűen ugyanezen licenc alatt lesz elérhető. Ez nem ütközik a plugin MIT licencébe, az más licenc alatt probléma nélkül felhasználható.
 
@@ -1142,12 +1144,12 @@ A tesztelt implementációk közül is 3 van. Első az @relightolas-sajatszamita
 ), caption: [Ábrák számai a modellek és implementációk függvényében]
 ) <tablazat_ujravilagitas>
 
+A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem lehet becsülni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A helytelen megvilágítást részben a normálvektor irányának kétértelműsége okozza, ez viszont nem javítható meg könnyen úgy, hogy a modellek sötét oldalainak sötétségét megtartsuk.
+
 #figure(
   image("pictures/teddy_bonsai_rossznormal_relit.png")
   , caption: [Teddy és Bonsai újravilágítási kísérlet becsült normálokkal]
 ) <teddy_bonsai_rossznormal_relit>
-
-A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem lehet becsülni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A helytelen megvilágítást részben a normálvektor irányának kétértelműsége okozza, ez viszont nem javítható meg könnyen úgy, hogy a modellek sötét oldalainak sötétségét megtartsuk.
 
 A saját implementációk által megjelenített Suzanne értékelése és összehasonlítása az @relightolas-sajatmunka-fejezet. fejezetben szerepel. A @teddy_bonsai_rossznormal_relit. ábrából tanulva az @godot-relighting-fejezet\-beli implementációban inkább úgy általánosítottam az újravilágítási paramétereket, hogy hiányuk esetén nem történik fényszámítás, így Teddy és Bonsai ezen implementáció alatt érintetlenek, ugyanúgy jelennek meg, mint újravilágítás nélkül.
 
@@ -1161,12 +1163,12 @@ A saját implementációk által megjelenített Suzanne értékelése és össze
   , caption: [Bonsai: bal oldalt az eredeti modell, jobb oldalt GDGS által újravilágítva]
 ) <bonsai_gdgs_relit>
 
-Mivel a GDGS teljesen más módszert használ, így az eredményei is teljesen mások lesznek, ettől érdekes az összehasonlítás. A @teddy_gdgs_relit\-@bonsai_gdgs_relit. ábrákon láthatóak a Teddy és Bonsai modellek újravilágítás nélkül, illetve újravilágítással. Habár azért például a Teddy-nél lehet látni a használt voxeleket, az eredmény mégis impresszív. Ahhoz képest, hogy a modelleknek nem volt semmi újravilágítási információja, a program képes volt teljesen értelmes megvilágítást alkalmazni. A látható voxelhatárok ellen pedig lehetséges a felbontás minőségét állítani. A bonsai esetén az újravilágításon felül még a gömbi harmonikusok is alkalmazva vannak, látható a fatörzs megcsillanása, viszont ez kérésre kikapcsolható. Ami kevésbé impresszív viszont, az a Suzanne újravilágítása: a @suzanne_gdgs_relit. ábrán láthatóan a Mesh2Splat kimenete nem kompatibilis a GDGS újravilágításával. Ezt az újravilágítási paraméterek állítása, például voxelméret sem oldotta meg. Kikapcsolt újravilágítás esetén pedig a modell teljesen egyszínű, így csak a körvonala látszik, a részletek, alak nem.
-
 #figure(
   image("pictures/suzanne_gdgs_relit.png")
   , caption: [Suzanne, GDGS általi újravilágítási kísérlettel]
 ) <suzanne_gdgs_relit>
+
+Mivel a GDGS teljesen más módszert használ, így az eredményei is teljesen mások lesznek, ettől érdekes az összehasonlítás. A @teddy_gdgs_relit\-@bonsai_gdgs_relit. ábrákon láthatóak a Teddy és Bonsai modellek újravilágítás nélkül, illetve újravilágítással. Habár azért például a Teddy-nél lehet látni a használt voxeleket, az eredmény mégis impresszív. Ahhoz képest, hogy a modelleknek nem volt semmi újravilágítási információja, a program képes volt teljesen értelmes megvilágítást alkalmazni. A látható voxelhatárok ellen pedig lehetséges a felbontás minőségét állítani. A bonsai esetén az újravilágításon felül még a gömbi harmonikusok is alkalmazva vannak, látható a fatörzs megcsillanása, viszont ez kérésre kikapcsolható. Ami kevésbé impresszív viszont, az a Suzanne újravilágítása: a @suzanne_gdgs_relit. ábrán láthatóan a Mesh2Splat kimenete nem kompatibilis a GDGS újravilágításával. Ezt az újravilágítási paraméterek állítása, például voxelméret sem oldotta meg. Kikapcsolt újravilágítás esetén pedig a modell teljesen egyszínű, így csak a körvonala látszik, a részletek, alak nem.
 
 Egy apró megjegyzés, amit ReconWorldLab is megjegyzett @gdgs-relighting-doc, hogy amennyiben egy valós, felvett, paraméteroptimalizált jelenetet világítunk újra, akkor az tulajdonképpen kétszer lesz megvilágítva. Ugyanis az eredeti felvételkor is voltak már a valódi jelenetben fényforrások, amik esetleg megcsillanásokat, árnyékokat, sötétebb, világosabb részeket eredményeztek, és ezt mi nem tudjuk kiszedni a jelenetből. A gömbi harmonikusok kikapcsolása megcsillanások esetén segíthet, de legfeljebb egy nagyon apró részét oldja meg a kérdésnek. Létezhet olyan program, ami az újravilágítási paramétereket megpróbálja kitalálni például a gömbi harmonikusokból, esetleg különböző megvilágítással körbefotózott modellből, de ez egy nagyon nehéz feladatnak tűnik.
 
@@ -1381,53 +1383,5 @@ A LaTeX-szel nincs nagyon sok tapasztalatom, de az alatt az idő alatt, amíg fo
 Ezzel szemben a Typst azonnal lefordul, ugyanúgy rendelkezik egy egyszerű online szerkesztővel, de a parancssori fordító használata is egyértelmű, egyszerű, és egyféle nyilvánvaló implementáció és módszer van rá. A szobatársam sablonja lényegében egy darab sablonfájlból áll, és a fordítás során sem lesz teleszemetelve a mappa. A szintaktika egyszerű és könnyen használható, és összességében mindig találtam egyszerű megoldást a problémákra, amiket meg akartam vele oldani.
 
 Úgyhogy összességében, habár az elvárásaim nem voltak magason, kifejezetten használhatónak találtam a Typstet, és amennyiben következő alkalommal egy hasonló dokumentumot kell írjak, nagy valószínűséggel újra ezt választom. Mindenkinek, akinek alapvetően tetszik a LaTeX filozófiája, de egy fájdalommentesebb megoldásra vágyik, jó szívvel tudom ajánlani.
-
-
-= Kérdések az első verzióhoz
-
-- Fejezetek sorrendje, aránya jó-e?
-- Van-e valami, amit mindenképpen fejtsek ki bővebben?
-- Megvan a szükséges mennyiség?
-- Összességében egyéb javaslat?
-- Két oldalasra szeretném mindenképpen, mennyire baj?
-- AI táblázat mérete maradhat-e? Betűméret mennyire baj? Egyébként nagyon sok helyet foglalna.
-
-= További teendők a Dipterv 2-ig (végleges doksi leadásig)
-
-TODO margó tükrözés rendesen, ha 2 oldalasat szeretnék, és a feladatkiíráshoz is a megfelelő margó! Illetve a legvégén: jól legyenek párosítva az oldalak, ha tényleg 2 oldalasat csinálok (tartalomjegyzék-tartalomjegyzék, absztrakt-abstract, stb.)
-
-UGYANÍGY AZ IRODALOMJEGYZÉK ELŐTT IS!!!
-
-TODO Daninak a sablonban levő módosításokat elküldeni, ha már kb fix
- 
-TODO minden bibliography item fel lett használva valahol? footnote vs bibliography jól van kb elválasztva? (nincs többször ugyanaz a footnote, de a bibliography-k tényleg fontos h bibliography-k legyenek?)
-
-TODO GH readme-be, illetve doksiba is (?) beírni, hogy melyik branch-en mi van. cleanup a githubon is, hogy értelmesen, jól nézzen ki. Fontos, leírtam h a readmeben olvasható h melyik branchen mi van! Plusz prezentációt is feltölteni majd!!!
-whenhamstersattacktd gpl vs mit??? valahogy feloldani a readmevel, gpl-é tenni a portot
-
-Az egészet beadni AI-nak pl nyelvtani javításra (egy random helyen eglépelni, hogy észreveszi-e!!!)
-
-kódrészletek ne legyenek nagyon durván félbevágva (főleg a kis kódrészletek), meg képek miatt ne legyenek óriási szóközök. Ezt miután már nem lesz tartalmi változás. Kell-e egyáltalán a kódrészletek szétszedhetősége???
-
-időben elküldeni az egészet reviewra (pl november eleje-közepe) (tartalmilag minden benne van-e aminek kell, sorrend/struktúra értelmes-e, kilogrammra elég-e, bármi szakmai pontosítanivaló/kirívóan rossz megfogalmazás)
-
-megkérdezni Mártont h jó-e 2 oldalasra, ha mindenképp úgy szeretném
-
-tervezett ütemterv:
-- AI nyelvtani korrekció tesztje (viabilis megoldás-e, minél több hiba, magyartalan szöveg javítása)
-- elküldeni a konzulensnek, még mivel érdemes kiegészíteni, átrendezés, ilyesmi stb.
-- újabb nyelvtani ellenőrzés
-- a/az az ábráknál / fejezetcímeknél kifejezetten! ezt már miután semmi átrendezés / új beszúrás nincs
-- valamit tartalmilag / nyelvtanilag totál elírni, hogy azt megtalálja-e egy AI, hha valahol totál marhaság lenne
-- a teljes online mappát átmásolni a git-es mappába, és megnézni h kimaradt-e vmi (pl kép) a verziókontrollból
-
-beadás után nyomtatás, + a diasor elkészítése míg amíg jól emlékszem a dokumentumra!
-
-
-ötletek a méret növelésére:
-- nerf megemlítése / kijjebb fejtése
-- irodalomkutatáshoz screenshotok, kipróbálni a dolgokat amiket referálok, illetve még írni róluk
-- commit history-t, ai chat history-t, teams chatet visszaolvasni, hogy ne hagyjak ki semmit, amiről lehet írni
-
 
 // vim:spelllang=hu:spell
