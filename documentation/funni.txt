@@ -16,3 +16,5 @@ A változtatás nem volt nehéz, de több fájlon át kellett propagálni a lát
  
  A „kovariancia” főnevet és a „mátrix” főnevet egybeírjuk az alábbi szabály alapján:
 A két főnévből álló – jelöletlen birtokos jelzői vagy jelentéssűrítő – alárendelő összetételeket egybeírjuk.
+
+Ez utóbbi lehet, hogy teljesen független javítás, de feltételezhetően a képek, vagy kódok összehasonlítása mutatta őt a probléma forrása felé.

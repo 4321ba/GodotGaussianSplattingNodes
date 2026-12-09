@@ -97,7 +97,7 @@
   show figure.where(kind: table): set figure(supplement: [táblázat])
   show figure.where(kind: raw): set figure(supplement: [kódrészlet])
   // túl hosszú kódrészletet pagebreak ketté vághat
-  show figure.where(kind: raw): set block(breakable: true)
+//  show figure.where(kind: raw): set block(breakable: true)
   // a kódrészlet balra legyen zárva
   show figure.where(kind: raw): set align(start)
   // de a címe középre

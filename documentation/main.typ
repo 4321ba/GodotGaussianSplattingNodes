@@ -56,20 +56,20 @@ Inverz renderelésnek azt a módszert nevezzük, amikor már kész képekből á
 
 == Gaussian Splatting
 
-A Gaussian Splatting egy inverz rendering módszer, aminél a jelenetet térbeli gaussi eloszlással leírt átlátszósággal rendelkező, színes 3D foltokkal próbáljuk a lehető legjobban leírni @kerbl-2023-3dgs. Képekből előállítani a 3D modellt elég erőforrásigényes, viszont a modellek megjelenítése megfelelő minőség esetén kifejezetten közeli tud lenni a valósághoz. Nagy előnye, hogy a megjelenítőt sima, standard grafikus csővezetékkel is lehetséges implementálni, és valós időben, 100-as nagyságrendű FPS-sel renderelhető.
+A Gaussian Splatting egy inverz renderelési módszer, aminél a jelenetet térbeli gaussi eloszlással leírt átlátszósággal rendelkező, színes 3D foltokkal próbáljuk a lehető legjobban leírni @kerbl-2023-3dgs. Képekből előállítani a 3D modellt elég erőforrásigényes, viszont a modellek megjelenítése megfelelő minőség esetén kifejezetten közeli tud lenni a valósághoz. Nagy előnye, hogy a megjelenítőt sima, standard grafikus csővezetékkel is lehetséges implementálni, és valós időben, 100-as nagyságrendű FPS-sel renderelhető.
 
 Az @gaussian_splatting_example_image. ábrán látható egy autó Gaussian Splatting alapon megjelenítve, a kép bal oldala jó minőségben, míg a kép jobb oldala olyan módon, hogy az egyedi, gaussi eloszlású 3D foltok külön-külön látsszanak. A kép a feladatkiírásból származik.
 
 
 #figure(
   image("pictures/gaussian_splatting_example_image.png")
-  , caption: [A Gaussian Splatting szemléltetése egy autó modellel]
+  , caption: [A Gaussian Splatting szemléltetése egy autómodellel]
 ) <gaussian_splatting_example_image>
 
 
 == Godot
 
-A Godot Engine #footnote[https://godotengine.org/] egy szabad és nyílt forráskódú játékmotor, és az elmúlt években jelentős növekedésnek örvendett. #footnote[https://gameworldobserver.com/2026/07/29/unity-is-no-longer-the-leader-godot-has-become-the-most-popular-engine-at-gmtk-game-jam-2026] Megtalálhatóak benne a legfontosabb eszközök egy játék fejlesztéséhez, viszont a teljes motor az ellenfeleihez képest egy nagyon könnyű, lightweight megvalósítással rendelkezik: a motor egyetlen futtatható fájl elindításával használható, installációt nem igényel, és a teljes mérete 200 MB alatt van. Így indításkor és használat közben is, egyszerű feladatok esetén legalábbis, sokkal gyorsabb.
+A Godot Engine #footnote[https://godotengine.org/] egy szabad és nyílt forráskódú játékmotor, és az elmúlt években jelentős növekedésnek örvendett. #footnote[https://gameworldobserver.com/2026/07/29/unity-is-no-longer-the-leader-godot-has-become-the-most-popular-engine-at-gmtk-game-jam-2026] Megtalálhatóak benne a legfontosabb eszközök egy játék fejlesztéséhez, viszont a teljes motor a versenytársaihoz képest egy nagyon könnyű, lightweight megvalósítással rendelkezik: a motor egyetlen futtatható fájl elindításával használható, installációt nem igényel, és a teljes mérete 200 MB alatt van. Így indításkor és használat közben is, egyszerű feladatok esetén legalábbis, sokkal gyorsabb.
 
 A 4-es fő verzióban a következő generációs renderer Vulkan alapú, és ennek bővítésére, illetve a Vulkanhoz történő viszonylag alacsony szintű hozzáférésre is különféle lehetőségeket nyújt, még a beépített scriptnyelvből is.
 
@@ -108,7 +108,7 @@ Külön izgalmas feladat, ha időben is változik a felvett jelenet, ilyenkor a 
 
 === Szabványos GLTF formátum
 
-A Gaussian Splatting modelleket valamilyen módon el kell tárolni. Erre sokféle megoldás született: különféle kulcsszavakkal rendelkező `.ply` fájlok, `.splat` fájlok, és egyéb fájlformátumok is használatban vannak. Ezek részletesebb bemutatása a @fajlformatumok-fejezet. fejezetben szerepel. 2026 februárjában jött ki a témában egy GLTF-kiterjesztés szabvány @gltf-szabvany is, amit a Khronos Group kezel. Ennek előnye, hogy kiterjedés nélküli pontok halmazaként a GS megjelenítést nem támogató programok is meg képesek jeleníteni a modelleket, a visszafelé kompatibilitás miatt. Ennek a szabványnak az implementálása a feladatkiírásomban is szerepel.
+A Gaussian Splatting modelleket valamilyen módon el kell tárolni. Erre sokféle megoldás született: különféle kulcsszavakkal rendelkező `.ply` fájlok, `.splat` fájlok, és egyéb fájlformátumok is használatban vannak. Ezek részletesebb bemutatása a @fajlformatumok-fejezet. fejezetben szerepel. 2026 februárjában jött ki a témában egy glTF szabvány-kiterjesztés @gltf-szabvany is, amit a Khronos Group kezel. Ennek előnye, hogy kiterjedés nélküli pontok halmazaként a GS megjelenítést nem támogató programok is meg képesek jeleníteni a modelleket, a visszafelé kompatibilitás miatt. Ennek a szabványnak az implementálása a feladatkiírásomban is szerepel.
 
 === Generatív AI és inverz módszerek a képszintézisben
 
@@ -156,7 +156,7 @@ Ez az implementáció @kinai-repo már a diplomaterv írása közben bukkant fel
 === godotGS klausi3D-től
 <godotgs-fejezet>
 
-Ez @klausi-godotgs egy szintén újonnan, 2026-ban feltűnt implementáció. Az architektúra viszont más, mint a fentebbieknél: ez a megvalósítás a teljes játékmotort forkolta, és kifejezetten nagy mennyiségű munka látható a repository-ban: több 100-as nagyságrendű issue, commit és deployment. Mindez annak ellenére, hogy az egyetlen contributor látható, és egyetlen csillaggal rendelkezik a repository. A sok befektetett energia a használatkor is érződik, például az extenzív mennyiségű debug információn, illetve az elérhető opciók, változtatható paraméterek számán is.
+Ez @klausi-godotgs egy szintén újonnan, 2026-ban feltűnt implementáció. Az architektúra viszont más, mint a fentebbieknél: ez a megvalósítás a teljes játékmotort forkolta, és kifejezetten nagy mennyiségű munka látható a repository-ban: több 100-as nagyságrendű issue, commit és deployment. Mindez annak ellenére, hogy egyetlen contributor látható, és egyetlen csillaggal rendelkezik a repository. A sok befektetett energia a használatkor is érződik, például az extenzív mennyiségű debug információn, illetve az elérhető opciók, változtatható paraméterek számán is.
 
 Ez a projekt kívülről meglehetősen AI-first projektnek tűnik, és az egyetlen ember által AI segítségével ennyi idő alatt elvégzett minőségi munka mennyisége elgondolkozásra és kíváncsiságra késztet a szakma jövőjével kapcsolatban.
 
@@ -188,20 +188,20 @@ Egyszerűsége és flexibilitása miatt az eredeti @kerbl-2023-3dgs cikk a `.ply
 
 A nézetirány-függő színekhez gömbi harmonikus (spherical harmonics, SH) #footnote[https://en.wikipedia.org/wiki/Spherical_harmonics] értékeket tárolunk el minden egyes ponthoz. A csúcsonként eltárolt értékek így, az összes szokásos nézetirány-függő paraméter használata esetén a következők @file-formats-websource:
 - 3 float: pozíció
-- 3 float: felületi normál (nincs használva, de kötelező)
+- 3 float: felületi normál (nincs használva)
 - 3 float: szín DC komponens (RGB)
 - 45 float: szín gömbi harmonikus komponensek ($45 = 3 dot (3+5+7)$)
-- 1 float: átlátszóság (szigmoid alkalmazása előtt)
-- 3 float: skálafaktorok a 3 tengely mentén
+- 1 float: átlátszatlanság (szigmoid alkalmazása előtt)
+- 3 float: skálafaktorok a 3 tengely mentén (logaritmikus)
 - 4 float: elfordulás (kvaternió)
 
-Ez a formátum így minden egyes pontonként (blob-onként) 62 lebegőpontos számot tárol el, így egy teljes jelenet könnyen meghaladja az 1 GB méretet a lemezen. Ez veszteségmentesség (losslessness) és könnyű beolvashatóság szempontjából tökéletes, viszont elfoglalt tárhely szempontjából nem jó. Ezen kívül egy olyan formátumot használunk GS pontfelhők tárolására, ami nem erre lett tervezve.
+Ez a formátum így minden egyes ponthoz (blobhoz) 62 lebegőpontos számot tárol el, így egy teljes jelenet könnyen meghaladja az 1 GB méretet a lemezen. Ez veszteségmentesség (losslessness) és könnyű beolvashatóság szempontjából tökéletes, viszont elfoglalt tárhely szempontjából nem jó. Ezen kívül egy olyan formátumot használunk GS pontfelhők tárolására, ami nem erre lett tervezve.
 
 ==== Újravilágítható, PBR anyagtulajdonságokkal
 
 <religtholhato-ply-format>
 
-Mivel a formátum könnyen bővíthető, módosítható, így egyszerűen lehetséges blob-onként más adatok eltárolása. Ezt használja ki a @mesh2splat-program-fejezet. fejezetben bemutatott program is, ami ugyanabban a formátumban, de más pontonkénti adatot tárol el, más céllal.
+Mivel a formátum könnyen bővíthető, módosítható, így egyszerűen lehetséges blobonként más adatok eltárolása. Ezt használja ki a @mesh2splat-program-fejezet. fejezetben bemutatott program is, ami ugyanabban a formátumban, de más pontonkénti adatot tárol el, más céllal.
 
 Ezekkel az adatokkal a színeket nem az adott blob-ra történő ránézés iránya határozza meg egyedül, hanem a jelenetben szereplő fények és egyéb faktorok is. Ennek kiterjedt irodalma van a standard grafika pipeline esetén fizikai alapú renderelés (physically based rendering, PBR @pbr-wiki) néven, mivel a háromszögeket is lehet hasonló anyagtulajdonságok figyelembevételével megvilágítani. Ennek a technikának a segítségével tudjuk a pontfelhőket is újravilágítani.
 
@@ -274,7 +274,7 @@ Számunkra a @relightolhatosag-bemutatas-fejezet. fejezetben taglalt újravilág
 
 ==== Linux port
 
-A programot cross-platform keretrendszerben írták meg, C++-t, OpenGL-t és ImGUI-t használ, viszont nem volt sosem tesztelve Linuxon. Így ahhoz, hogy könnyen használni tudjam, bizonyos módosításokat el kellett végeznem a programon. A legfőbb módosítások pár fájlnév nagybetűjének átírása, pár Windows-only include lecserélése, és a fájltallózásnál az útvonalban egy javítás volt.
+A programot cross-platform keretrendszerben írták meg, C++-t, OpenGL-t és ImGui-t használ, viszont nem volt sosem tesztelve Linuxon. Így ahhoz, hogy könnyen használni tudjam, bizonyos módosításokat el kellett végeznem a programon. A legfőbb módosítások pár fájlnév nagybetűjének átírása, pár Windows-only include lecserélése, és a fájltallózásnál az útvonalban egy javítás volt.
 
 A problémáról nyitottam egy issue-t #footnote[https://github.com/electronicarts/mesh2splat/issues/2], majd a maintainer kérésére egy pull requestet is #footnote[https://github.com/electronicarts/mesh2splat/pull/7]. Sajnos a változtatás végül nem lett merge-elve, feltételezhetően idő- vagy motivációhiány miatt, habár több embertől érkezett rá pozitív visszajelzés. Később egy másik contributor szintén elvégezte #footnote[https://github.com/electronicarts/mesh2splat/pull/22] a Linux támogatáshoz szükséges változtatásokat, amik már némiképp mások voltak, mivel a kódbázis is változott, és ez szerencsére merge-elve lett, így a projekt jelenleg már támogatja a Linuxon történő fordítást és futtatást is.
 
@@ -327,7 +327,7 @@ Ezt a megoldást implementálta a @OriginalGGSVFejezet. fejezetben bemutatott pr
 === Megjelenítés compositor effecttel
 <compositoreffect-fejezet>
 
-Godot 4.3-ban megjelent egy módszer, amivel a kompozitort lehet bővíteni, CompositorEffect néven #footnote[https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html]. Ezzel gyönyörűen félbe lehet szakítani a renderelés menetét, és beilleszteni a saját adatainkat a megjelenítéshez. Viszont ennek is vannak limitációi, például újravilágítás esetén nem lehet a Godot deferred shadingjét használni a splatos modellekhez, így itt az árnyalásra más módszert szükséges alkalmazni. A @fsquad-fejezet. fejezetbeli megoldással lehetséges a Godot beépített deferred shadingjét használni.
+Godot 4.3-ban megjelent egy módszer, amivel a kompozitort lehet bővíteni, CompositorEffect néven #footnote[https://docs.godotengine.org/en/stable/classes/class_compositoreffect.html]. Ezzel gyönyörűen félbe lehet szakítani a renderelés menetét, és beilleszteni a saját adatainkat a megjelenítéshez. Viszont ennek is vannak limitációi, például újravilágítás esetén nem lehet a Godot által nyújtott PBR számítást használni a splates modellekhez, így itt az árnyalásra más módszert szükséges alkalmazni. A @fsquad-fejezet. fejezetbeli megoldással lehetséges a Godot beépített számítását használni.
 
 A @kinai-repo-fejezet. fejezetben bemutatott projekt a @OriginalGGSVFejezet. fejezetbeli projektből kiindulás után áttért erre a módszerre, így a kollaboráció során az általam létrehozott kód egy része is ezt a megoldást használja.
 
@@ -390,7 +390,7 @@ Mivel a pontfelhők mind lényegében pontok halmaza, így ennek a megoldására
   , caption: [Egyszerre látható több pontfelhős modell]
 ) <multiple_objects>
 
-Az @multiple_objects. ábrán egyszerre látszik a mozdony és a környezete, amik egy fájlból származnak, illetve a bonsai fa teteje, ami egy másik fájlból származik. A transzformáció itt még nem működik, így nem lehet mozgatni még a két modellt egymáshoz képest, ez a probléma majd az @pontfelhok_transzformacioja_fejezet. fejezetben kerül megoldásra. A pontfelhők fájljai az eredeti, @kerbl-2023-3dgs forrásban megjelölt papír példa adathalmazából származnak.
+Az @multiple_objects. ábrán egyszerre látszik a mozdony és a környezete, amik egy fájlból származnak, illetve a bonsai fa teteje, ami egy másik fájlból származik. A transzformáció itt még nem működik, így nem lehet mozgatni még a két modellt egymáshoz képest, ez a probléma majd az @pontfelhok_transzformacioja_fejezet. fejezetben kerül megoldásra. A pontfelhők fájljai az eredeti, @kerbl-2023-3dgs hivatkozásban megjelölt publikáció példa adathalmazából származnak.
 
 Az uniózás során elmentem azt is, hogy mely pacák indexeinél vannak a határok. Ennek segítségével a GPU-ra történő feltöltéskor egy eddig padding célt szolgáló float kihasználásával minden feltöltött splat esetén egy ID-t is továbbítok, ami megmondja, hogy az adott paca hányadik objektumhoz tartozik.
 
@@ -477,7 +477,7 @@ mat3 curr_transform = mat3(transforms[int(splat.id + 0.5)]);
 ```, caption: [Transzformációs mátrixok alkalmazása a GPU-n]
 ) <objecttransform_shaderkod>
 
-Itt szintén definiálva van az érkező transzformációs mátrixok uniformja, a `Splat` struktúrában minden instance esetén megtalálható az ID, hogy hányadik számú transzformációs mátrixot kell rá alkalmazni (egyszerű egész ábrázolás híján `float`-ként átadva, majd kerekítve), és látható a uniform buffer megindexelése is, a megfelelő mátrix megtalálása és alkalmazása érdekében.
+Itt szintén definiálva van az érkező transzformációs mátrixok uniformja, a `Splat` struktúrában minden instance esetén megtalálható az ID, hogy hányadik számú transzformációs mátrixot kell rá alkalmazni (egyszerűen integrálható egész ábrázolás híján `float`-ként átadva, majd kerekítve), és látható a uniform buffer megindexelése is, a megfelelő mátrix megtalálása és alkalmazása érdekében.
 
 === Kiterjedés irányainak transzformációja
 <kiterjedes-iranyai-trafo-fejezet>
@@ -570,7 +570,7 @@ func _process(delta: float) -> void:
 
 Fontos limitáció, hogy ezzel a megoldással nem támogatott új objektumok futásidejű létrehozása, eltüntetése, és láthatatlanná, illetve láthatóvá tétele sem. Ez majd szintén az @pull-vagy-push-fejezet. fejezetben kerül finomításra.
 
-Meg szükséges említeni még a szálakat, ugyanis a rasterizer függvényeit alapvetően a render thread-en hívjuk, az objektum-transzformációk feltöltése viszont, a kameratranszformációk lekérdezéséhez hasonlóan a fő szálon történik.
+Szükséges megemlíteni még a szálakat, ugyanis a rasterizer függvényeit alapvetően a render thread-en hívjuk, az objektum-transzformációk feltöltése viszont, a kameratranszformációk lekérdezéséhez hasonlóan a fő szálon történik.
 
 == Mélységhelyes összekombinálás
 <melyseghelyes-osszekombinalas-fejezet>
@@ -593,6 +593,8 @@ Ennek a feladatnak a programkódban történő megvalósítása már komplexebb 
 ```
 
 Ezután a renderelést végző shader kódon kellett átvezetni az értéket, miközben azt is meghatározzuk, hogy milyen módon legyen több paca mélységértéke összekombinálva. Első ösztönre a kamerához legközelebbi megtartása jutna az ember eszébe, de ez GS modellek esetén nem fog jó eredményre vezetni, mivel sokszor tartalmaznak nagyon nagy, nagyon átlátszó pacákat, amik potenciálisan sokkal közelebb vannak a kamerához, mint a ténylegesen fontos, látható splatok. Emiatt egy olyan számításra esett a választásom, ami a már meglevő színszámításhoz hasonlóan egy, az átlátszósággal súlyozott átlagát számítja ki az adott pixelen látható splatok mélységértékeinek. Ehhez két változót akkumulálunk: a súlyozott átlagot, illetve a súlyok összegét. Ez azért szükséges, hogy a végeredményként a kettő hányadosa normalizálja a mélység értékét a megfelelő range-be.
+
+Ez a módszer is szükségszerűen pontatlan eredményt fog adni több esetben, ugyanis vagy az összes paca megfelelően súlyozott átlagolt színét jelenítjük meg, vagy a háromszöghálós modell színét, attól függően, hogy a mélységértéke melyiknek van közelebb. Emiatt lényegében bármilyen olyan elrendezés pontatlanul fog megjelenni, ahol az adott pixelen a pacák között háromszöghálós modell van. Ez a gyakorlatban nem okoz túlságosan zavaró mellékhatásokat.
 
 A renderer shaderkód több revízión átment, de logikailag végig a @depthblending_glslkod. kódrészleten látható megoldás maradt a mélység kinyerésének módszere. Később az átlátszóság megjavításával más-más értékekhez lett a mélység hozzácsatolva: a @depthblending_glslkod. kódrészleten a színhez, 4. koordinátaként csatolás látható (az alpha helyett), de más verziókban volt paddelve, vagy az újravilágítást is támogató kódbázisokban a normál értékhez csatolva.
 
@@ -684,7 +686,7 @@ Ez a változtatás azt is könnyűvé tette, hogy amennyiben a node láthatósá
 
 Ennek a módosításnak a segítségével már nem szükséges minden modellcserénél, vagy új modell hozzáadásakor lefuttatni a pull scriptet, ami a gyakorlatban azt jelenti, hogy nem kell bezárni, és újranyitni az egész jelenetet, hanem az editorban is egy modellcserénél, node törlésnél, vagy hozzáadásnál automatikusan elvégzi a rendszer a frissítést. Ez nagyon sokat lendített az editor használhatóságán.
 
-Hozzá kell azért tenni, hogy ez a megoldás még nem volt a legcélravezetőbb: minden láthatóságváltoztatáskor, illetve modell hozzáadáskor, cserekor és törléskor a teljes, éppen aktuálisan látható splatos adatot feltöltöttük a GPU-ra. Ez azért volt, mert miután a `RenderedImage` singleton megkapta a változtatási kérelmet, nem tudott mást csinálni, minthogy egy teljesen új rasterizer példányt hoz létre, a megfelelő modellekkel. Ehhez képest egy másik, precízebb módszer az @igazi_dinamikus_lathatosag-fejezet. fejezetben kerül bemutatásra.
+Hozzá kell azért tenni, hogy ez a megoldás még nem volt a legcélravezetőbb: minden láthatóságváltoztatáskor, illetve modell hozzáadáskor, cserekor és törléskor a teljes, éppen aktuálisan látható splates adatot feltöltöttük a GPU-ra. Ez azért volt, mert miután a `RenderedImage` singleton megkapta a változtatási kérelmet, nem tudott mást csinálni, minthogy egy teljesen új rasterizer példányt hoz létre, a megfelelő modellekkel. Ehhez képest egy másik, precízebb módszer az @igazi_dinamikus_lathatosag-fejezet. fejezetben kerül bemutatásra.
 
 === Kifinomultabb dinamikus láthatóság
 <igazi_dinamikus_lathatosag-fejezet>
@@ -737,7 +739,7 @@ class_name SplatCloudData extends Resource
 ```, caption: [A `SplatCloudData` osztály is ikont kap]
 ) <splatclouddata-icon-gds>
 
-Az ikon egy problémás helyét viszont szükséges megemlíteni: a FileSystem dock-ban a Godot verziótól függően nem mindig jelenik meg az ikon, néha a sima `Resource` osztály ikonja látszik. Ez annak köszönhető, hogy performance okokból, és finomítás céljából módosították az implementációt #footnote[https://github.com/godotengine/godot/pull/77932] többször #footnote[https://github.com/godotengine/godot/issues/93874], ami így most jelenleg az én beállításaimmal nem működik. Ennek lehet, hogy a nem beépített kiterjesztés (például `.ply`) az oka #footnote[https://github.com/godotengine/godot/issues/94964]. Az ikon hiánya látható a @import_ply. ábrán is.
+Az ikon egy problémás helyét viszont szükséges megemlíteni: a FileSystem dock-ban a Godot verziótól függően nem mindig jelenik meg az ikon, néha a sima `Resource` osztály ikonja látszik. Ez annak köszönhető, hogy performance okokból, és finomítás céljából módosították az implementációt #footnote[https://github.com/godotengine/godot/pull/77932] többször #footnote[https://github.com/godotengine/godot/issues/93874], ami jelenleg az én beállításaimmal nem működik. Ennek lehet, hogy a nem beépített kiterjesztés (például `.ply`) az oka #footnote[https://github.com/godotengine/godot/issues/94964]. Az ikon hiánya látható a @import_ply. ábrán is.
 
 === Betöltés és tárolt adat szétcsatolása
 
@@ -745,7 +747,7 @@ Az eddigi kódban a `PlyFile` nevű osztály volt felelős mind a fájlformátum
 
 Egyrészt, hogyha később többféle fájlformátumot szeretnénk implementálni, akkor a formátumbetöltésre külön logika kell, viszont lehetőség szerint a tárolt adatot, belső reprezentációt már jó, ha ugyanaz az osztály kezeli minden formátum esetén. Ezt a Godot többi része is így kezeli, és a fájl importálás technikáját elérhetővé is teszi a felhasználók számára, így a pluginnal könnyen tudunk új importereket regisztrálni.
 
-Másrészt pedig, hogyha eddig exportált buildben szerettünk volna pontfelhős modelleket megjeleníteni, akkor explicit minden projektben meg kellett volna mondani az editornak, hogy a `.ply` fájlokat tegye bele az exportált buildbe, és így is minden alkalommal be kell parszolni a fájlt a megnyitáskor. Hogyha egy `Resource`-leszármazottba az engine importálóját használva betöltjük a pontfelhős modellt még az editor használata közben, akkor a már betöltött formátum automatikusan mentésre kerül például exportáláskor. És egyéb, kényelmi feature-öket is lehetővé tesz, mint a beépített import fül használata, illetve egérrel behúzás (drag-n-drop) a fájlrendszer fülről az inspectorba.
+Másrészt pedig, hogyha eddig exportált buildben szerettünk volna pontfelhős modelleket megjeleníteni, akkor explicit minden projektben meg kellett volna mondani az editornak, hogy a `.ply` fájlokat tegye bele az exportált buildbe, és így is minden alkalommal be kell parszolni a fájlt a megnyitáskor. Hogyha egy `Resource`-leszármazottba az engine importálóját használva betöltjük a pontfelhős modellt még az editor használata közben, akkor a már betöltött formátum automatikusan mentésre kerül például exportáláskor. És egyéb, kényelmi feature-öket is lehetővé tesz, mint a beépített import fül használata, illetve egérrel behúzás (drag-and-drop) a fájlrendszer fülről az inspectorba.
 
 A felelősség szétszedése nem volt túl bonyolult, az explicit fájl parszolásért felelős rész átkerült az új PLY importerbe, míg a többi rész: az adattagok, az @egyszerre-tobb-pontfelho-fejezet. fejezetben említett merge-elés, illetve a GPU-kompatibilis reprezentáció készítése maradtak az eredeti fájlban, ami így az @tablazat_teszt. táblázatban is említett `SplatCloudData` névre lett átkeresztelve.
 
@@ -817,7 +819,11 @@ A mérés azt mutatta meg, hogy az instancing láthatóan jelentősen javította
   , caption: [Instancing utáni memóriahasználat]
 ) <instancingutan>
 
-Többszöri tesztelést végrehajtva ugyanezzel a példajelenettel, editor nélküli, illetve editorból történő indítással azt az eredményt kaptam, hogy a memóriahasználat ilyen kis méretű memóriánál nehezebben határozható meg pontosan: néha lényegében ugyanannyi volt mindkét implementációnak a memórialábnyoma. Ezt párosítva azzal, hogy az autó modell mindössze 8 MB, így a 10 autó által nyerhető memória elméletileg is kevesebb, mint 72 MB, illetve a memória-allokációról szóló előzetes tudásom alapján az a gyanúm van, hogy a memóriahasználat adagonként bővül, és ez okozza a mérés pontatlanságát. De a fentebbi eredmények editor nélküli indítás során mindenesetre konzisztensen reprodukálhatóak, így az implementáció működése, és a kisebb memóriahasználat igazolva van.
+Többszöri tesztelést végrehajtva ugyanezzel a példajelenettel, editor nélküli, illetve editorból történő indítással azt az eredményt kaptam, hogy a memóriahasználat ilyen kis méretű memóriánál nehezebben határozható meg pontosan: néha lényegében ugyanannyi volt mindkét implementációnak a memórialábnyoma. Mivel a memóriahasználat feltehetően adagonként bővül, ez okozhatja a mérés pontatlanságát.
+
+Egyébként a memóriahasználat csökkenése reális: a háttértáron 8.1 MB-ot foglaló modell tömörítetlen, de nem tartalmazza a gömbi harmonikusokat, ami az implementáció egyszerűsége miatt 0-kkal lesz kitöltve. Így egy modell nyers adata körülbelül 34 MB helyet foglal a GPU-n, azaz 9 modell 306 MB méretű.
+
+A mérés pontosításához egy másik környezetben (Intel GPU, Wayland) is megmértem a videómemória-használatot a Godot beépített profiling eszközével, és az konzisztensen 1.64 GiB, és 1.02 GiB értékeket adott az instancing nélküli, illetve instancing utáni állapotra, egyébként a fentebbivel azonos demó jelenet során.
 
 == Újravilágíthatóság implementálása
 <relightolas-sajatmunka-fejezet>
@@ -841,7 +847,9 @@ A kép eredménye a @relightolhato_mindketshaded. ábrán a bal oldalon láthat�
 === A Godot fényszámításával
 <godot-relighting-fejezet>
 
-A másik megoldási lehetőség a Godot deferred shadingjének a használata, azaz átadni a Godot-nak a PBR tulajdonságokat textúrákban, hogy ő árnyalja a modellünket, pontosan úgy, ahogyan a jelenet többi részét árnyalná. Ehhez ő rendelkezik a jelenet pontos fényeivel, ami a motor belső reprezentációja, gyorsítótárazása miatt az előző módszer esetén számunkra nem volt elérhető a shaderből.
+A másik megoldási lehetőség a Godot által nyújtott PBR-számítás használata, azaz átadni a Godot-nak a PBR tulajdonságokat textúrákban, hogy ő árnyalja a modellünket, pontosan úgy, ahogyan a jelenet többi részét árnyalná. Ehhez ő rendelkezik a jelenet pontos fényeivel, ami a motor belső reprezentációja, gyorsítótárazása miatt az előző módszer esetén számunkra nem volt elérhető a shaderből.
+
+A motorban az általunk használt Forward+ renderer clustered forward renderinget használ #footnote[https://docs.godotengine.org/en/stable/engine_details/architecture/internal_rendering_architecture.html], viszont a saját shaderkóddal az átadható PBR-értékeket kihasználva tudunk egy deferred shading #footnote[https://en.wikipedia.org/wiki/Deferred_shading]-szerű módszert implementálni, amiben a PBR tulajdonságokat textúrákba rendereljük, majd a Godot végzi el a tényleges árnyalást.
 
 Ennek a módszernek viszont hátránya az, hogy pixelenként csak egyetlen árnyalást tudunk végrehajtani, ugyanis egy adag PBR tulajdonságot tudunk csak átadni a motornak. Emiatt egyáltalán nem is tudunk félig átlátszó pacákat kezelni, mivel akkor látszódna mögötte ugyanazon a pixelen egy másik paca, amit szintén árnyalni kéne. Ez elég fájó a Gaussian Splatting esetén, mivel a pacák átlátszósága az egyik fő attrakciója a módszernek. Az pedig nem igazán fog használható eredményt adni, ha az anyagtulajdonságokat blendeljük az átlátszóság szerint, majd azt adjuk át árnyalni.
 
@@ -862,14 +870,21 @@ Az eredmény a @relightolhato_mindketshaded. ábra jobb oldalán látható, és 
 
 ==== Javítás nem irányfény esetére
 
-Mivel az engine számolja az árnyalást, így elméletileg ingyen támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától, és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
+Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától, és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
 
 #figure(
   image("pictures/relightolhato_spotlight.png")
-  , caption: [Suzanne, a Blender majom megvilágítva Godot által egy spotlight-tal]
+  , caption: [Suzanne, a Blender majom megvilágítva Godot által egy spotlighttal]
 ) <relightolhato_spotlight>
 
-A @relightolhato_spotlight. ábrán látható a megvilágítás eredménye, bal oldalon a helytelen világbeli pozíció átadásával, míg a jobb oldalon a helyes pozícióval. A javítás pedig inkább egy workaround, mint egy tökéletes megoldás: sajnos a Godot nem fogadja el a koordinátákat bemenetként a fragment shaderben, így muszáj a vertex shadert használni a változó írásához. Viszont a mi modellünk nem háromszögháló alapú, hanem lényegében ebből a szempontból egy téglalap, így az az ötlet, hogy osszuk fel a téglalapot például 128x128 kis téglalapra, majd a csúcspontokat "terítsük rá" a GS jelenetre, mint egy lepedőt. Így az adott pixeleken a világbeli koordináta elég közel lesz az adott GS modell tényleges világbeli koordinátájához, és az árnyalás helyesen tud működni. Néhol, a modell határánál lehet látni némi pontatlanságot, de összességében a módszer minőségéhez képest a végeredmény teljesen rendben van.
+A @relightolhato_spotlight. ábrán látható a megvilágítás eredménye, bal oldalon a helytelen világbeli pozíció átadásával, míg a jobb oldalon a helyes pozícióval. Az első javítási kísérlet pedig inkább egy workaround, mint egy tökéletes megoldás: sajnos a Godot nem fogadja el a koordinátákat bemenetként a fragment shaderben, így muszáj a vertex shadert használni a változó írásához. Viszont a mi modellünk nem háromszögháló alapú, hanem lényegében ebből a szempontból egy téglalap, így az az ötlet, hogy osszuk fel a téglalapot például 128x128 kis téglalapra, majd a csúcspontokat "terítsük rá" a GS jelenetre, mint egy lepedőt. Így az adott pixeleken a világbeli koordináta elég közel lesz az adott GS modell tényleges világbeli koordinátájához, és az árnyalás helyesen tud működni. Néhol, a modell határánál lehet látni némi pontatlanságot, de összességében a módszer minőségéhez képest a végeredmény teljesen rendben van.
+
+Ennél viszont jobb megoldást is fel lehet mutatni: a bár a `VERTEX` beépített változó a fragment shaderből valóban nem írható, de pont ennek a problémának a feloldására hozták létre a `LIGHT_VERTEX` #footnote[https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html] változót, aminek az értékét az árnyaláshoz a fragment részből is lehet változtatni. Ennek használatával nemcsak tisztább implementációt kapunk, hanem a @relightolhato_spotlight2. ábrán láthatóan a modell határánál látható pontatlanság is megszűnik.
+
+#figure(
+  image("pictures/relightolhato_spotlight2.png")
+  , caption: [Suzanne spotlight alatt, bal: lepedővel, jobb: `LIGHT_VERTEX` változóval]
+) <relightolhato_spotlight2>
 
 ==== Együttes megjelenítés gömbi harmonikusos modellekkel
 <egyuttes-megjelenites-fejezet>
@@ -928,6 +943,8 @@ A @ply_formatum_splatbol_txt. blokkban látható az a fejléc, amit parszolni sz
 
 A hiányzó értékek a gömbi harmonikusok, illetve a normálvektor (amit a beolvasó ez esetben nem használ fel), így semmi probléma nem adódik abból, hogyha 0-ra inicializáljuk az ismeretlen tulajdonságokat. A többi adatot pedig át kell rendezni, hogy a megfelelő sorrendben történjen a beolvasásuk. Ezeket a @parsefuggveny-gds. kódrészleten látható parse függvény el tudja végezni. A kód több revízión átment, és most már a ply importer része, de a logikája változatlan maradt.
 
+Természetesen ez az importer sincs bármilyen PLY fájl beolvasására felkészítve, illetve bármilyen hiba lekezelésére, de a fejezet céljára megfelel.
+
 #figure(```py
 func parse(path : String) -> void:
   var file := FileAccess.open(path, FileAccess.READ)
@@ -966,7 +983,7 @@ if DEFAULT_PROPERTIES[pi] in prop_inverse else 0
 
 Egy másik fájlformátum, aminek a beolvasása szükséges, a GLTF, ami a @gltf-bemutatas-fejezet. fejezetben került bemutatásra. Az implementálandó formátum részletes dokumentációja @GLTFExtSpec alatt érhető el. 
 
-A részletes dokumentációnak köszönhetően az implementáció viszonylag zökkenőmentesen ment. Két dolgot szükséges megjegyezni, az egyik bizonyos paraméterek konverziójának szükségessége: a skálázás és az átlátszóság más skálán vannak tárolva a `.ply` formátumhoz képest, emiatt valamelyik formátum betöltésénél szükséges a konverziót elvégezni, hogy a tárolt reprezentáció már egységes legyen (skálázás: exponenciális, átlátszóság: szigmoid). A másik, hasonló probléma a gömbi harmonikusok sorrendje: a `.ply` formátumban csatornánként vannak kódolva: 15 piros, 15 zöld majd 15 kék szín, míg a `.gltf`-ben harmonikusonként, a 3 csatorna együtt: `RGBRGBRGB...` . Ezt is a beolvasás során szükséges az egyik importerben megoldani, illetve a belső reprezentációnál egyértelműen meghatározni, hogy mit milyen sorrendben, és skálán vár el. Ez az @gltf-pr-fejezet. fejezetben szintén érdekes lesz, mert az ottani kódbázisban más a belső reprezentáció, mint nálam.
+A részletes dokumentációnak köszönhetően az implementáció viszonylag zökkenőmentesen ment. Két dolgot szükséges megjegyezni, az egyik bizonyos paraméterek konverziójának szükségessége: a skálázás és az átlátszóság más skálán vannak tárolva a `.ply` formátumhoz képest, emiatt valamelyik formátum betöltésénél szükséges a konverziót elvégezni, hogy a tárolt reprezentáció már egységes legyen (skálázás: exponenciális, átlátszóság: szigmoid). A másik, hasonló probléma a gömbi harmonikusok sorrendje: a `.ply` formátumban csatornánként vannak kódolva: 15 piros, 15 zöld majd 15 kék együttható, míg a `.gltf`-ben harmonikusonként, a 3 csatorna együtt: `RGBRGBRGB...` . Ezt is a beolvasás során szükséges az egyik importerben megoldani, illetve a belső reprezentációnál egyértelműen meghatározni, hogy mit milyen sorrendben, és skálán vár el. Ez az @gltf-pr-fejezet. fejezetben szintén érdekes lesz, mert az ottani kódbázisban más a belső reprezentáció, mint nálam.
 
 A formátum implementálása mellett a másik nehézséget a tesztfájlok beszerzése okozta: mindenképpen szerettem volna hivatalos fájlokat szerezni, de a Khronos oldalán, és repository-jaiban sehol sem találtam GS modelleket, amik garantáltan megfelelő GLTF formátumúak. Így muszáj voltam a @splattransform-fejezet. fejezetben bemutatott programot használni. A konvertált fájlokat jól be tudta tölteni az importer. Fontos megjegyezni, hogy a Godot-nak már eleve van GLTF importere, ami a sima modellek betöltésére képes, és a pontfelhős modelleket pontokként tudja megjeleníteni, a formátum backwards compatibility-je miatt. Ahhoz, hogy a mi importerünkkel tudjuk a modellt betölteni, egyszerűen át lehet váltani a modell betöltéséhez használt importert a motor felületén.
 
@@ -981,7 +998,7 @@ A @kinai-repo-fejezet. fejezetben leírt implementáció a projekt végrehajtás
 
 Ebben bemutattam a projektem röviden, leírtam, hogy milyen javításokat tudna tőlem átvenni, illetve leírtam további terveimet. Nem írtam le, de fejben megjegyeztem, hogy miben jobb az ő implementációja. Először távolságtartó választ adott, de a későbbiekben teljesen együttműködően viselkedett, több PR-t is merge-elt, amiket lentebb taglalok.
 
-Még mielőtt explicit pull requestet nyitottam volna neki, egy pár, a kollaborációs issue-ban említett, illetve nem említett fejlesztést gyorsan be is épített: növelte a támogatott fájlformátumok számát #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/25040d49c41adc7fca54f6eed8321a0e28811b8c], kijavította ő is az @amd-bug-fejezet. fejezetben említett AMD bugot #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/d0c5d380eccf4756defdee0b7bc24554eaf4a530], illetve, habár nem említettem meg, mert nekem nem tűnt fel, de megjavította az @kiterjedes-iranyai-trafo-fejezet. fejezetben leírthoz hasonló problémáját a kovarianciamátrix transzformációjának #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/a811baab6b0ff3d33d6ee24e5e14d30e9912f41b]. Ez utóbbi lehet, hogy teljesen független javítás, de feltételezhetően a képek, vagy kódok összehasonlítása mutatta őt a probléma forrása felé.
+Még mielőtt explicit pull requestet nyitottam volna neki, egy pár, a kollaborációs issue-ban említett, illetve nem említett fejlesztést gyorsan be is épített: növelte a támogatott fájlformátumok számát #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/25040d49c41adc7fca54f6eed8321a0e28811b8c], kijavította ő is az @amd-bug-fejezet. fejezetben említett AMD bugot #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/d0c5d380eccf4756defdee0b7bc24554eaf4a530], illetve, habár nem említettem meg, mert nekem nem tűnt fel, de megjavította az @kiterjedes-iranyai-trafo-fejezet. fejezetben leírthoz hasonló problémáját a kovarianciamátrix transzformációjának #footnote[https://github.com/ReconWorldLab/godot-gaussian-splatting/commit/a811baab6b0ff3d33d6ee24e5e14d30e9912f41b]. Ez utóbbi lehet, hogy teljesen független javítás, de feltételezhetően a képek, vagy kódok összehasonlítása vezette őt a probléma forrása felé.
 
 Az ő kódbázisa pedig jóval robusztusabb volt: nálam csak előre meghatározott, fix mennyiségű modellt lehet betölteni, még szerepelt az @godot-relighting-fejezet. fejezetben kijavított probléma, amitől az editor eléggé akadozott, és néha kifagyott, illetve összességében a kompozitoreffektes megoldás megbízhatóbbnak tűnt. Emellett a blending, átlátszóság jobban működött nála. Ezek miatt mindenképpen szerettem volna én is kísérletezni az ő kódjával, ezt meg is tettem az @compositoreffect-onallomunka-fejezet. fejezetben.
 
@@ -1041,10 +1058,12 @@ Mivel a motorban eleve a fizika a megjelenítéstől viszonylag függetlenül t�
 
 Meg érdemes jegyezni, hogy a pálya és a háttér maradt az eredeti, háromszöghálós modell, így az @melyseghelyes-osszekombinalas-fejezet\-beli mélységhelyes összekombinálás is fontos szerepet játszott a példafelhasználásban.
 
+Megemlítendő limitáció, hogy a program önmagában nem képes kitalálni a pontfelhő kiterjedését, és collision alakot generálni rá, így a feladatkiírásban szereplő integráció a fizikai motorhoz a plugin felhasználójának közreműködésével, háromszöghálós modellek esetén is gyakran használt megoldással valósul meg. Például az autókhoz az eredeti alakjukat használtam, a Teddy esetén pedig egy egyszerű testet rajzoltam rá a motorban, a beépített eszközökkel.
+
 === Stuttering bug
 <vitavehicle-stuttering-fejezet>
 
-Az összekombinálást, és sikeres megjelenítést követően arra lettem figyelmes, hogy mozgó autó esetén a két autó-modell egy-egy képkockányit ugrál egymáshoz képest előre-hátra. Pontosabban a GS modell némelyik képkockában jó helyen van, némelyikben pedig egy képkockával hátrébb, mint kellene.
+Az összekombinálást, és sikeres megjelenítést követően arra lettem figyelmes, hogy mozgó autó esetén a két autómodell egy-egy képkockányit ugrál egymáshoz képest előre-hátra. Pontosabban a GS modell némelyik képkockában jó helyen van, némelyikben pedig egy képkockával hátrébb, mint kellene.
 
 Ezt az okozta, hogy az autós projektben a kamerát egy script állította, míg a pacás projektben ugyanezen (aktív) kamera transzformját egy másik script továbbította a GPU-nak. Ez a két script pedig nem meghatározott sorrendben futott, így néha az egyik futott előbb, néha a másik.
 
@@ -1056,7 +1075,7 @@ A When Hamsters Attack TD egy When Penguins Attack TD #footnote[https://armorgam
 
 Mivel ez a példafelhasználás a projekt végén történt, így a fentebb leírt feature-ök jó része rendelkezésre állt. A változatok közül az @egyuttes-megjelenites-fejezet\-beli munka eredményeként előállt branch-et használtam.
 
-Az integráció szempontjából legfontosabb, hogy a plugin különválasztása megtörtént, így jóval egyszerűbben el lehet addig jutni, hogy a pályán a játszható játék mellett egy GS modellt is meg lehet jeleníteni. Ehhez lényegében a mappa projektbe másolása, a plugin bekapcsolása és egy újraindításon kívül mást nem is kell csinálni. A `SplatCloud3D` node-ot be lehet tenni bármelyik jelenetbe, és az editorban, illetve futtatáskor is látszik a modell, ha helyesen lett importálva.
+Az integráció szempontjából legfontosabb, hogy a plugin különválasztása megtörtént, így jóval egyszerűbben el lehet addig jutni, hogy a pályán a játszható játék mellett egy GS modellt is meg lehet jeleníteni. Ehhez lényegében a mappa projektbe másolásán, a plugin bekapcsolásán és egy újraindításon kívül mást nem is kell csinálni. A `SplatCloud3D` node-ot be lehet tenni bármelyik jelenetbe, és az editorban, illetve futtatáskor is látszik a modell, ha helyesen lett importálva.
 
 #figure(
   image("pictures/what_original_screenshot.png")
@@ -1105,7 +1124,7 @@ Vegyük észre, hogy most már 3 különböző fajta világítási, fénnyel kap
 
 Másrészt minden pacának lehetnek anyagtulajdonságai (például roughness, metallic), illetve normálvektora, aminek segítségével el tudjuk végezni az újravilágítást pacánként. Ez a gyakorlatban nekünk a Mesh2Splat (@mesh2splat-program-fejezet. fejezet) kimenetét jelenti.
 
-Harmadrészt pedig, amennyiben egy gömbi harmonikusos, vagy anélküli modellünk van, és mégis figyelembe szeretnénk venni a jelenetbeli fényeket, akkor valamilyen módon ki kell találni az előbb említett paraméterekre értelmes értékeket. Ez az anyagtulajdonságok esetén nem nehéz, a probléma a normálvektorral van. A @kinai-repo-fejezet\-beli implementációban értelmezésem szerint ehhez szükséges a voxel mező, az ambient occlusion és konfidenciája mellett. Az én @relightolas-sajatszamitas-fejezet\-beli implementációm is implementált egy sokkal egyszerűbb, normálvektor-becslő módszert: minden egyes gaussi eloszlású blob legkisebb kiterjedésének irányát vette a normálvektornak. Ez elméletileg logikus, mivel egy felület esetén a paca a felületre merőleges irányba kellene, hogy a legkisebb kiterjedéssel rendelkezzen. Viszont a gyakorlatban nem adott használható eredményt, amint a @teddy_bonsai_rossznormal_relit. ábra is mutatja.
+Harmadrészt pedig, amennyiben egy gömbi harmonikusos, vagy anélküli modellünk van, és mégis figyelembe szeretnénk venni a jelenetbeli fényeket, akkor valamilyen módon ki kell találni az előbb említett paraméterekre értelmes értékeket. Ez az anyagtulajdonságok esetén nem nehéz, a probléma a normálvektorral van. A @kinai-repo-fejezet\-beli implementációban értelmezésem szerint ehhez szükséges a voxel mező, az ambient occlusion és konfidenciája mellett. Az én @relightolas-sajatszamitas-fejezet\-beli implementációm is implementált egy sokkal egyszerűbb, normálvektor-becslő módszert: minden egyes gaussi eloszlású blob legkisebb kiterjedésének irányát veszi a normálvektornak. Ez elméletileg logikus, mivel egy felület esetén a paca a felületre merőleges irányba kellene, hogy a legkisebb kiterjedéssel rendelkezzen. Viszont a gyakorlatban ilyen formában nem adott használható eredményt, amint a @teddy_bonsai_rossznormal_relit. ábra is mutatja.
 
 === Összehasonlítás
 
@@ -1125,10 +1144,12 @@ A tesztelt implementációk közül is 3 van. Első az @relightolas-sajatszamita
 
 #figure(
   image("pictures/teddy_bonsai_rossznormal_relit.png")
-  , caption: [Teddy és Bonsai újravilágítási kísérlet megtippelt normálokkal]
+  , caption: [Teddy és Bonsai újravilágítási kísérlet becsült normálokkal]
 ) <teddy_bonsai_rossznormal_relit>
 
-A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem lehet megtippelni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A saját implementációk által megjelenített Suzanne értékelése és összehasonlítása az @relightolas-sajatmunka-fejezet. fejezetben szerepel. A @teddy_bonsai_rossznormal_relit. ábrából tanulva az @godot-relighting-fejezet\-beli implementációban inkább úgy általánosítottam az újravilágítási paramétereket, hogy nem meglétük esetén nem történik fényszámítás, így Teddy és Bonsai ezen implementáció alatt érintetlenek, ugyanúgy jelennek meg, mint újravilágítás nélkül.
+A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem lehet becsülni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A helytelen megvilágítást részben a normálvektor irányának kétértelműsége okozza, ez viszont nem javítható meg könnyen úgy, hogy a modellek sötét oldalainak sötétségét megtartsuk.
+
+A saját implementációk által megjelenített Suzanne értékelése és összehasonlítása az @relightolas-sajatmunka-fejezet. fejezetben szerepel. A @teddy_bonsai_rossznormal_relit. ábrából tanulva az @godot-relighting-fejezet\-beli implementációban inkább úgy általánosítottam az újravilágítási paramétereket, hogy hiányuk esetén nem történik fényszámítás, így Teddy és Bonsai ezen implementáció alatt érintetlenek, ugyanúgy jelennek meg, mint újravilágítás nélkül.
 
 #figure(
   image("pictures/teddy_gdgs_relit.png")
@@ -1144,7 +1165,7 @@ A GDGS mivel teljesen más módszert használ, így az eredményei is teljesen m
 
 #figure(
   image("pictures/suzanne_gdgs_relit.png")
-  , caption: [Suzanne, GDGS általi újravilágítás próbálkozással]
+  , caption: [Suzanne, GDGS általi újravilágítási kísérlettel]
 ) <suzanne_gdgs_relit>
 
 Egy apró megjegyzés, amit ReconWorldLab is megjegyzett @gdgs-relighting-doc, hogy amennyiben egy valós, felvett, paraméteroptimalizált jelenetet világítunk újra, akkor az tulajdonképpen kétszer lesz megvilágítva. Ugyanis az eredeti felvételkor is voltak már a valódi jelenetben fényforrások, amik esetleg megcsillanásokat, árnyékokat, sötétebb, világosabb részeket eredményeztek, és ezt mi nem tudjuk kiszedni a jelenetből. A gömbi harmonikusok kikapcsolása megcsillanások esetén segíthet, de legfeljebb egy nagyon apró részét oldja meg a kérdésnek. Esetleg létezhet olyan program, ami az újravilágítási paramétereket megpróbálja kitalálni például a gömbi harmonikusokból, esetleg különböző megvilágítással körbefotózott modellből, de ez egy nagyon nehéz feladatnak tűnik.
@@ -1351,13 +1372,13 @@ A Typst egy modern LaTeX alternatíva, ami mind a markdownnal, mind a WYSIWYG #f
 
 Nekem a kollégiumi szobatársam mutatta be, aki elkészítette a nyelvhez a diplomaterv sablont is: ez a @typst-bme-dipterv-sablon alatt érhető el. Időközben én is finomhangoltam a sablont, de meglepően fájdalommentes volt bármi, amit el akartam érni benne, annak ellenére, hogy a nyelvet korábban nem ismertem.
 
-Az alapképzésen a szakdolgozatomat LibreOffice Writer-ben írtam, mivel LaTeX-et nem szerettem volna használni, és bármilyen egyéb online WYSIWYG szerkesztő nem volt elég okos az irodalomjegyzék normális kezeléséhez. Hozzá kell tennem, hogy a Writer-ben is kifejezetten szörnyű volt mind az irodalomjegyzék-, mind az ábra- és a fejezetreferenciák kezelése, így az elvárás léce nem volt magason.
+Az alapképzésen a szakdolgozatomat LibreOffice Writer-ben írtam, mivel LaTeX-et nem szerettem volna használni, és bármilyen egyéb online WYSIWYG szerkesztő nem volt elég okos az irodalomjegyzék normális kezeléséhez. Hozzá kell tennem, hogy a Writer-ben is kifejezetten szörnyű volt mind az irodalomjegyzék-, mind az ábra- és a fejezetreferenciák kezelése, így nem voltak magasak az elvárásaim.
 
 Hasonlóan sokat javított a kódblokkok beszúrásán is a Typst, ugyanis kifejezetten könnyen lehet őket számozni, referálni rájuk, és a szintaktika alapú színezést is teljesen jól támogatja, a markdownhoz hasonlóan. Az egyéb formázás pedig általánosságban véve sokkal könnyebben kezelhető úgy, hogy nincsenek láthatatlan formázási szabályok, vagy véletlenül máshonnan bemásolt formázás.
 
 A LaTeX-szel nincs nagyon sok tapasztalatom, de az alatt az idő alatt, amíg foglalkoztam vele, az a benyomásom volt róla, hogy elég körülményes a használata. Unicode támogatása elég esetleges (például a ▀ dobozrajzoló karakter hibát okozott, ezt annak idején kifejezetten sokáig próbáltam debugolni), a dokumentumhoz általában legalább 3, furcsa szintaktikájú fájlra van szükség, és a fordítás során az egész mappa tele lesz ideiglenes fájlokkal szemetelve. A szintaktikája véleményem szerint csúnya, és nehézkes. Ezen kívül sokféle implementáció és könyvtár van, ami egy elég fragmentált ökoszisztémához vezethet. Lehetne Overleaf-et #footnote[https://www.overleaf.com/] használni, de a hosszú fordítási idő és a szintaktika ott is hátrány.
 
-Ezzel szemben a Typst instant fordul, ugyanúgy rendelkezik egy egyszerű online szerkesztővel, de a parancssori fordító használata is egyértelmű, egyszerű, és egyféle nyilvánvaló implementáció és módszer van rá. A szobatársam sablonja lényegében egy darab sablon fájlból áll, és a fordítás során sem lesz teleszemetelve a mappa. A szintaktika egyszerű és könnyen használható, és összességében mindig találtam egyszerű megoldást a problémákra, amiket meg akartam vele oldani.
+Ezzel szemben a Typst azonnal lefordul, ugyanúgy rendelkezik egy egyszerű online szerkesztővel, de a parancssori fordító használata is egyértelmű, egyszerű, és egyféle nyilvánvaló implementáció és módszer van rá. A szobatársam sablonja lényegében egy darab sablonfájlból áll, és a fordítás során sem lesz teleszemetelve a mappa. A szintaktika egyszerű és könnyen használható, és összességében mindig találtam egyszerű megoldást a problémákra, amiket meg akartam vele oldani.
 
 Úgyhogy összességében, habár az elvárásaim nem voltak magason, kifejezetten használhatónak találtam a Typstet, és amennyiben következő alkalommal egy hasonló dokumentumot kell írjak, nagy valószínűséggel újra ezt választom. Mindenkinek, akinek alapvetően tetszik a LaTeX filozófiája, de egy fájdalommentesebb megoldásra vágyik, jó szívvel tudom ajánlani.
 
