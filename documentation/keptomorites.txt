@@ -1,0 +1,3 @@
+képek tömörítése:
+cd pictures
+pngquant -f --quality 70-85 --ext .png -- *.png
