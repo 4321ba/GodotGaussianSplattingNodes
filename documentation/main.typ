@@ -52,7 +52,7 @@ A számítógépes grafika gyűjtőfogalom alá tartoznak különböző technol�
 
 == Inverz renderelés
 
-Inverz renderelésnek azt a módszert nevezzük, amikor már kész képekből állítunk elő 3D modelleket. Tulajdonképpen megpróbáljuk rekonstruálni, milyen alakzat volt ott. @genai-inverzrendering-ea Ezek a kész képek lehetnek például egy adott objektumról készült fotók sok, különböző szögből, vagy egy beltér körbevideózva. Ez a rekonstrukció egy bonyolult folyamat, és sokféle módszer létezik rá. A különböző inverz renderelési módszerek napjaink egyik erősen kutatott témáját adják. @kerbl-2023-3dgs
+Inverz renderelésnek azt a módszert nevezzük, amikor már kész képekből állítunk elő 3D modelleket. Tulajdonképpen megpróbáljuk rekonstruálni, milyen alakzat volt ott @genai-inverzrendering-ea. Ezek a kész képek lehetnek például egy adott objektumról készült fotók sok, különböző szögből, vagy egy beltér körbevideózva. Ez a rekonstrukció egy bonyolult folyamat, és sokféle módszer létezik rá. A különböző inverz renderelési módszerek napjaink egyik erősen kutatott témáját adják @kerbl-2023-3dgs.
 
 == Gaussian Splatting
 
@@ -174,7 +174,7 @@ A tervek és az önálló munka bemutatásához szükséges először a technol�
 == Fájlformátumok
 <fajlformatumok-fejezet>
 
-Ahhoz, hogy a pontfelhőket sorosítani tudjuk, elég pontonként az adott pont tulajdonságait eltárolni. Ezt az eltárolt paraméterek milyenségétől, a tömörítés jelenlététől és mértékétől, a pontok sorrendjétől, streamelhetőségtől, illetve a formátum mögött álló cégektől, szervezetektől függően többféle szabvány szerint is megtehetjük. @file-formats-websource
+Ahhoz, hogy a pontfelhőket sorosítani tudjuk, elég pontonként az adott pont tulajdonságait eltárolni. Ezt az eltárolt paraméterek milyenségétől, a tömörítés jelenlététől és mértékétől, a pontok sorrendjétől, streamelhetőségtől, illetve a formátum mögött álló cégektől, szervezetektől függően többféle szabvány szerint is megtehetjük @file-formats-websource.
 
 === PLY
 
@@ -835,7 +835,7 @@ A mérés pontosításához egy másik környezetben (Intel GPU, Wayland) is meg
 
 A @relightolhatosag-bemutatas-fejezet. fejezetben bemutatott újravilágítás, újraszínezés technológiája egy komplex téma. Mi ennek a problémának azt a részhalmazát fogjuk megoldani, ami a @mesh2splat-program-fejezet. fejezetben bemutatott program kimenetét tudja jól megjeleníteni, újrafényezni. A bemeneti fájlformátum tehát a @religtholhato-ply-format. fejezetben tárgyalt PLY formátum lesz.
 
-Az implementáció lehetőségeinek felmérésekor többféle megoldás is célravezetőnek tűnt, mindkettő a saját erősségeivel és gyengeségeivel. Végül arra jutottam, hogy mindkettőt megvalósítom, összehasonlítási céllal.
+Az implementáció lehetőségeinek felmérésekor kétféle megoldás is célravezetőnek tűnt, mindkettő a saját erősségeivel és gyengeségeivel. Végül arra jutottam, hogy mindkettőt megvalósítom, összehasonlítási céllal.
 
 === Saját fényszámítással
 <relightolas-sajatszamitas-fejezet>
