@@ -211,8 +211,8 @@ A csúcsonként eltárolt értékek a következők ez esetben:
 - 3 float: szín DC komponens, albedó (RGB)
 - 1 float: PBR metallic érték
 - 1 float: PBR roughness érték
-- 1 float: átlátszóság (szigmoid alkalmazása előtt)
-- 3 float: skálafaktorok a 3 tengely mentén
+- 1 float: átlátszatlanság (szigmoid alkalmazása előtt)
+- 3 float: skálafaktorok a 3 tengely mentén (logaritmikus)
 - 4 float: elfordulás (kvaternió)
 
 Tehát a fő különbség a @nezetiranyfuggo-ply-fejezet. fejezetben taglalt formátumhoz képest az, hogy az alapértelmezett adatok (transzform, RGB+A) mellett a +45 darab SH érték helyett +2 darab PBR, illetve +3 darab normál érték nyújtja a blob színének a jelenetbeli variációjának lehetőségét. A 19 float helyett padding miatt gyakran 20 float lesz foglalva egy blob adatainak.
@@ -586,7 +586,7 @@ A @depth_combination. ábrán láthatóak a korábbról ismert repülő alakú k
   , caption: [A mélység kombinálásának tesztelése a vonatos jelenettel és kapszulákkal]
 ) <depth_combination>
 
-Ennek a feladatnak a programkódban történő megvalósítása már komplexebb volt. Először is a projekciót végző shader kódból továbbítani kellett a kamerától vett távolságot, ehhez a következő lett a helyes kód:
+Ennek a feladatnak a programkódban történő megvalósítása már komplexebb volt. Először is a projekciót végző shader kódból továbbítani kellett a mélységértéket, ehhez a következő lett a helyes kód:
 
 ```glsl
 	data.pos_z = (ndc_pos.z + 1.0) * 0.5;
@@ -870,7 +870,7 @@ Az eredmény a @relightolhato_mindketshaded. ábra jobb oldalán látható, és 
 
 ==== Javítás nem irányfény esetére
 
-Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, csak a felület normálvektora számít.
+Mivel az engine számolja az árnyalást, így elméletileg külön figyelem nélkül támogatást kapunk az egyéb, beépített fényforrások fényének árnyalására is. Ehhez viszont az irányfényforráshoz képest még egy dolgot át kell adjunk a motornak, méghozzá a világbeli pozícióját a modellnek. Erre érthetően szüksége van, mivel például a spotlight fényereje függ a modell spotlighthoz képesti irányától és távolságától is, ezeket pedig a pozíció alapján tudja a motor meghatározni. Az irányfény esetén nem volt nagyon fontos a világbeli pozíció, mivel az irányfény (árnyéktól, egyéb effektektől eltekintve, ezek nem képezik részét a projektnek) minden pontban ugyanannyira világít meg objektumokat, a felület geometriájából csak a normálvektor számít.
 
 A @relightolhato_spotlight. ábrán látható a megvilágítás eredménye, bal oldalon a helytelen világbeli pozíció átadásával, míg a jobb oldalon a helyes pozícióval. Az első javítási kísérlet pedig inkább egy workaround, mint egy tökéletes megoldás: sajnos a Godot nem fogadja el a koordinátákat bemenetként a fragment shaderben, így muszáj a vertex shadert használni a változó írásához. Viszont a mi modellünk nem háromszögháló alapú, hanem lényegében ebből a szempontból egy téglalap, így az az ötlet, hogy osszuk fel a téglalapot például 128x128 kis téglalapra, majd a csúcspontokat "terítsük rá" a GS jelenetre, mint egy lepedőt. Így az adott pixeleken a világbeli koordináta elég közel lesz az adott GS modell tényleges világbeli koordinátájához, és az árnyalás helyesen tud működni. Néhol, a modell határánál lehet látni némi pontatlanságot, de összességében a módszer minőségéhez képest a végeredmény teljesen rendben van.
 
@@ -1144,7 +1144,7 @@ A tesztelt implementációk közül is 3 van. Első az @relightolas-sajatszamita
 ), caption: [Ábrák számai a modellek és implementációk függvényében]
 ) <tablazat_ujravilagitas>
 
-A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem lehet becsülni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A helytelen megvilágítást részben a normálvektor irányának kétértelműsége okozza, ez viszont nem javítható meg könnyen úgy, hogy a modellek sötét oldalainak sötétségét megtartsuk.
+A @teddy_bonsai_rossznormal_relit. ábrán láthatóan a normálvektort nem sikerült becsülni a paca legkisebb kiterjedésének irányából, megfigyelendő, hogy még a simának tekinthető talapzata Teddy-nek is kifejezetten rosszul lett megvilágítva. A helyes, kivilágítatlan modell például a @teddy_gdgs_relit. ábrán látható. A helytelen megvilágítást részben a normálvektor irányának kétértelműsége okozza, ez viszont nem javítható meg könnyen úgy, hogy a modellek sötét oldalainak sötétségét megtartsuk.
 
 #figure(
   image("pictures/teddy_bonsai_rossznormal_relit.png")

@@ -1,7 +1,4 @@
 TODO GH readme-be, illetve doksiba is (?) beírni, hogy melyik branch-en mi van. cleanup a githubon is, hogy értelmesen, jól nézzen ki. Fontos, leírtam h a readmeben olvasható h melyik branchen mi van! Plusz prezentációt is feltölteni majd!!!
 whenhamstersattacktd gpl vs mit??? valahogy feloldani a readmevel, gpl-é tenni a portot
 
-feltöltéshez tömörített képes változat (erősebb png??)
-
 beadás után nyomtatás (nyilatkozat aláírása!), + a diasor elkészítése míg amíg jól emlékszem a dokumentumra!
-
